@@ -3,6 +3,10 @@
  *
  * 零运行时依赖、框架无关：供 ymstar-remotion、ymstar-knowledge（Next.js）、个人网站（Astro）统一复用。
  *
+ * 双 IP 协同体系（主辅组合，共同使用）：
+ * - 主 IP · 3D 阿呆（`adai`）：负责视频封面、固定片尾、左下角主讲圆标（AdaiHostBadge）、品牌主视觉与主头像
+ * - 搭档 IP · 呆毛蛋（`daimaoegg`）：负责穿插出现在视频正片中（情绪反应、探头观察、侧身引导、互动彩蛋），不设主讲圆标
+ *
  * 视觉体系：
  * - 浅色主轨「纸与青玉 × 点睛金」：宣纸暖白 (#F5F7F4) + 翡翠青玉 (#0D7A6F) + 点睛金 (#F2C94C)
  * - 深色副轨「深海墨青」：深海墨青 (#0C1311 / #131D1A) + 冰川薄荷翡 (#2BB5A4) + 点睛金 (#F2C94C)
@@ -14,11 +18,58 @@ export const BRAND_IDENTITY = {
   handle: "@阿呆不废话",
   slogan: "复杂的事，一句说清",
   motto: "一句废话都不多",
-  siteDomain: "adai.dev",
+  siteDomain: "knowledge.ymstar.cn",
   siteLabel: "阿呆知识站 · 笔记 / Skill / 实战包免费领",
   blogDomain: "ymstar.cn",
-  mascotPrimary: "daimaoegg",
-  mascotLegacy: "adai-legacy",
+  primaryIp: "adai",
+  partnerIp: "daimaoegg",
+} as const;
+
+export type BrandIpId = "adai" | "daimaoegg";
+
+export interface BrandIpRoleSpec {
+  readonly id: BrandIpId;
+  readonly name: string;
+  readonly role: "primary" | "partner";
+  readonly titleZh: string;
+  readonly summary: string;
+  readonly responsibilities: readonly string[];
+  readonly hasHostBadge: boolean;
+  readonly poseCount: number;
+}
+
+/** 双 IP 协同定位与分工声明 */
+export const BRAND_IP_ROLES: Record<BrandIpId, BrandIpRoleSpec> = {
+  adai: {
+    id: "adai",
+    name: "3D 阿呆",
+    role: "primary",
+    titleZh: "主 IP · 3D 阿呆",
+    summary: "品牌主形象，承担封面主角、固定片尾、主讲圆标与全平台官方主头像",
+    responsibilities: [
+      "视频封面主角（3:4 / 4:3 高点击率封面）",
+      "固定片尾封底与品牌主视觉锚点",
+      "左下角主讲圆标（AdaiHostBadge，10 套精准人脸裁切）",
+      "全平台主头像、站点 Favicon 与 Open Graph 主视觉",
+    ],
+    hasHostBadge: true,
+    poseCount: 10,
+  },
+  daimaoegg: {
+    id: "daimaoegg",
+    name: "呆毛蛋",
+    role: "partner",
+    titleZh: "搭档 IP · 呆毛蛋",
+    summary: "纯圆手无手指 3D 卡通搭档，穿插出现在视频正片中承担情绪反应与互动彩蛋",
+    responsibilities: [
+      "视频正片穿插出场：情绪反应（欢呼 / 震惊 / 摊手 / 汗颜）",
+      "画面边角探头观察（peek）与暖心彩蛋（heart / wave）",
+      "侧身纯圆手引导（guide）与节奏调剂",
+      "辅助方形头像与内容配图点缀（不设主讲圆标）",
+    ],
+    hasHostBadge: false,
+    poseCount: 10,
+  },
 } as const;
 
 export const BRAND_COLORS = {
@@ -67,7 +118,7 @@ export const BRAND_COLORS = {
   },
 } as const;
 
-/** 扁平色板（与 ymstar-remotion 的 ADAI_TOKENS.color 键名 1:1 对齐，方便直接迁移） */
+/** 扁平色板（与 ymstar-remotion 的 ADAI_TOKENS.color 键名 1:1 对齐） */
 export const BRAND_COLOR_PALETTE = {
   canvasLight: BRAND_COLORS.light.canvas,
   canvasMineral: BRAND_COLORS.light.canvasMineral,
@@ -184,13 +235,18 @@ export const BRAND_STAGE = {
   },
 } as const;
 
-/** 10 套标准情绪 Pose 键名（新版呆毛蛋与旧版 3D 人形阿呆 1:1 语义对齐） */
-export const MASCOT_POSES = [
-  "arms-crossed",
-  "point-screen",
-  "shrug",
-  "thinking",
+export type BrandVisualMode = "daylight" | "intelligence";
+
+// ============================================================================
+// 主 IP · 3D 阿呆（adai）10 套姿势元数据（封面 / 片尾 / 主讲圆标）
+// ============================================================================
+
+export const ADAI_POSES = [
   "thumbs-up",
+  "point-screen",
+  "arms-crossed",
+  "thinking",
+  "shrug",
   "hands-in-pockets",
   "heart",
   "wave",
@@ -198,14 +254,10 @@ export const MASCOT_POSES = [
   "scratch-head",
 ] as const;
 
-export type MascotPose = (typeof MASCOT_POSES)[number];
-export type MascotCharacter = "daimaoegg" | "adai-legacy";
-/** 兼容旧版 ymstar-remotion 角色入参别名（"adai" 等价于 "adai-legacy"） */
-export type MascotCharacterInput = MascotCharacter | "adai";
-export type BrandVisualMode = "daylight" | "intelligence";
+export type AdaiPose = (typeof ADAI_POSES)[number];
 
-export interface MascotPoseMeta {
-  readonly key: MascotPose;
+export interface AdaiPoseMeta {
+  readonly key: AdaiPose;
   readonly labelZh: string;
   readonly summary: string;
   readonly facing: "front" | "right";
@@ -215,15 +267,14 @@ export interface MascotPoseMeta {
   readonly coverPriority: number;
   /** 封面文案自动触发关键词（源自 CoverKit COVER_POSE_RULES） */
   readonly coverKeywords: readonly string[];
-  /** 是否忽略大小写匹配英文关键词 */
   readonly caseInsensitive?: boolean;
 }
 
-export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
+export const ADAI_POSE_META: Record<AdaiPose, AdaiPoseMeta> = {
   shocked: {
     key: "shocked",
     labelZh: "震惊",
-    summary: "突发热点 / 反直觉数据",
+    summary: "突发热点 / 反直觉数据封面",
     facing: "front",
     flipOnRightCover: false,
     coverPriority: 1,
@@ -235,7 +286,7 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   "scratch-head": {
     key: "scratch-head",
     labelZh: "挠头",
-    summary: "踩坑报错 / 自嘲翻车",
+    summary: "踩坑报错 / 自嘲翻车封面",
     facing: "front",
     flipOnRightCover: false,
     coverPriority: 2,
@@ -246,8 +297,8 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   },
   heart: {
     key: "heart",
-    labelZh: "捧心",
-    summary: "福利免费领 / 暖心收尾",
+    labelZh: "比心",
+    summary: "福利免费领 / 暖心片尾",
     facing: "front",
     flipOnRightCover: false,
     coverPriority: 3,
@@ -258,7 +309,7 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   shrug: {
     key: "shrug",
     labelZh: "摊手",
-    summary: "吐槽无奈 / 避坑对比",
+    summary: "吐槽无奈 / 避坑对比封面",
     facing: "front",
     flipOnRightCover: false,
     coverPriority: 4,
@@ -269,7 +320,7 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   thinking: {
     key: "thinking",
     labelZh: "托腮",
-    summary: "悬念提问 / 深度解读",
+    summary: "悬念提问 / 深度解读封面",
     facing: "front",
     flipOnRightCover: false,
     coverPriority: 5,
@@ -281,7 +332,7 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   wave: {
     key: "wave",
     labelZh: "招手",
-    summary: "开场问候 / 5.5s 知识站中插",
+    summary: "开场问候 / 知识站中插",
     facing: "front",
     flipOnRightCover: false,
     coverPriority: 6,
@@ -292,7 +343,7 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   "point-screen": {
     key: "point-screen",
     labelZh: "指屏幕",
-    summary: "3/4 朝右引导（放右侧或封面时自动水平翻转）",
+    summary: "朝右引导（放右侧或封面时自动水平翻转）",
     facing: "right",
     flipOnRightCover: true,
     coverPriority: 7,
@@ -304,7 +355,7 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   "thumbs-up": {
     key: "thumbs-up",
     labelZh: "竖大拇指",
-    summary: "认可点赞 / 默认主讲",
+    summary: "认可点赞 / 默认主讲与主视觉",
     facing: "front",
     flipOnRightCover: false,
     coverPriority: 8,
@@ -316,7 +367,7 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   },
   "hands-in-pockets": {
     key: "hands-in-pockets",
-    labelZh: "从容微笑",
+    labelZh: "插兜微笑",
     summary: "轻松破冰 / 日常类比",
     facing: "front",
     flipOnRightCover: false,
@@ -334,11 +385,10 @@ export const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta> = {
   },
 };
 
-/** 按封面匹配优先级排好序的规则列表（与 CoverKit.tsx 行为完全一致） */
 const ORDERED_COVER_RULES: readonly {
-  readonly pose: MascotPose;
+  readonly pose: AdaiPose;
   readonly regex: RegExp;
-}[] = Object.values(MASCOT_POSE_META)
+}[] = Object.values(ADAI_POSE_META)
   .slice()
   .sort((a, b) => a.coverPriority - b.coverPriority)
   .map((meta) => ({
@@ -351,7 +401,7 @@ const ORDERED_COVER_RULES: readonly {
     ),
   }));
 
-const matchFirstCoverPose = (text: string): MascotPose | undefined => {
+const matchFirstCoverPose = (text: string): AdaiPose | undefined => {
   for (const rule of ORDERED_COVER_RULES) {
     if (rule.regex.test(text)) {
       return rule.pose;
@@ -361,46 +411,163 @@ const matchFirstCoverPose = (text: string): MascotPose | undefined => {
 };
 
 /**
- * 按封面标题与副文案自动挑选最契合的情绪 Pose。
+ * 按封面标题与副文案自动挑选最契合的 3D 阿呆封面 Pose。
  * 优先匹配标题，再回退到标题 + 副文案，都未命中时兜底返回 `"arms-crossed"`。
  */
-export const pickCoverPose = (title: string, rest = ""): MascotPose =>
+export const pickCoverPose = (title: string, rest = ""): AdaiPose =>
   matchFirstCoverPose(title) ??
   matchFirstCoverPose(`${title} ${rest}`) ??
   "arms-crossed";
 
-/** 封面右侧锚点是否应水平翻转该 Pose（当前仅 point-screen 朝右，需翻转指向左侧标题/窗口） */
-export const shouldFlipCoverPose = (pose: MascotPose): boolean =>
-  MASCOT_POSE_META[pose].flipOnRightCover;
+/** 封面右侧锚点是否应水平翻转该 3D 阿呆 Pose（point-screen 朝右，需翻转指向左侧标题/窗口） */
+export const shouldFlipCoverPose = (pose: AdaiPose): boolean =>
+  ADAI_POSE_META[pose].flipOnRightCover;
 
-/** 圆形主讲头像的头部裁切坐标系基准高度（全身 Pose 统一高 1080px） */
+// ============================================================================
+// 搭档 IP · 呆毛蛋（daimaoegg）10 套纯圆手无手指专属视频穿插姿势元数据
+// ============================================================================
+
+export const DAIMAOEGG_POSES = [
+  "happy",
+  "guide",
+  "proud",
+  "thinking",
+  "shrug",
+  "peek",
+  "heart",
+  "wave",
+  "shocked",
+  "sweat",
+] as const;
+
+export type DaimaoeggPose = (typeof DAIMAOEGG_POSES)[number];
+
+export interface DaimaoeggPoseMeta {
+  readonly key: DaimaoeggPose;
+  readonly labelZh: string;
+  readonly gesture: string;
+  readonly summary: string;
+  readonly facing: "front" | "right";
+  /** 穿插在画面右侧时是否建议水平镜像以朝向左侧主体 */
+  readonly flipOnRightStage: boolean;
+  /** 典型视频正片穿插使用场景 */
+  readonly insertScenes: readonly string[];
+}
+
+export const DAIMAOEGG_POSE_META: Record<DaimaoeggPose, DaimaoeggPoseMeta> = {
+  happy: {
+    key: "happy",
+    labelZh: "开心欢呼",
+    gesture: "双圆手高举",
+    summary: "任务跑通 / 实测效果惊艳时的庆祝反应",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["结果跑通庆祝", "效率翻倍欢呼", "好消息彩蛋"],
+  },
+  guide: {
+    key: "guide",
+    labelZh: "侧身引导",
+    gesture: "朝右圆手引导",
+    summary: "在录屏或卡片旁侧身指路，把观众视线引向关键操作区",
+    facing: "right",
+    flipOnRightStage: true,
+    insertScenes: ["代码行引导", "界面按钮提示", "步骤流程串联"],
+  },
+  proud: {
+    key: "proud",
+    labelZh: "抱胸自信",
+    gesture: "双圆手抱胸",
+    summary: "总结金句 / 给出稳妥方案后的笃定表态",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["核心结论落定", "方案对比胜出", "轻松搞定表态"],
+  },
+  thinking: {
+    key: "thinking",
+    labelZh: "托腮思索",
+    gesture: "圆手托腮 · 问号呆毛",
+    summary: "提出反问、抛出悬念或拆解底层逻辑时的思考反应",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["悬念反问", "原理拆解过渡", "方案权衡"],
+  },
+  shrug: {
+    key: "shrug",
+    labelZh: "摊手无奈",
+    gesture: "双圆手摊开 · 耷拉呆毛",
+    summary: "吐槽低效老办法、智商税或荒诞现象的摊手反应",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["吐槽低效做法", "智商税对比", "无奈摊手"],
+  },
+  peek: {
+    key: "peek",
+    labelZh: "探头观察",
+    gesture: "双圆手扒边 · 暗中观察",
+    summary: "视频正片卡片/窗口边缘探头彩蛋，强化陪伴感与节奏趣味",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["窗口边缘探头", "字幕条上方偷看", "小贴士彩蛋"],
+  },
+  heart: {
+    key: "heart",
+    labelZh: "暖心捧心",
+    gesture: "双圆手捧小红心",
+    summary: "分享免费开源工具、提示词礼包与感谢观众时的暖心互动",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["免费工具分享", "开源平替安利", "暖心感谢提示"],
+  },
+  wave: {
+    key: "wave",
+    labelZh: "招手问候",
+    gesture: "高举圆手挥手",
+    summary: "正片开场露脸、章节切换打招呼与中插引流伴随",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["开场露脸打招呼", "章节切换问候", "知识站中插伴随"],
+  },
+  shocked: {
+    key: "shocked",
+    labelZh: "抱头震惊",
+    gesture: "双圆手抱头 · 闪电呆毛",
+    summary: "出现反直觉数据、离谱报错或行业重磅变化时的夸张反应",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["反直觉数据冲击", "突发事件反应", "离谱对比彩蛋"],
+  },
+  sweat: {
+    key: "sweat",
+    labelZh: "挠头汗颜",
+    gesture: "圆手挠头 · 蓝汗珠",
+    summary: "演示踩坑报错、配置翻车或自嘲小尴尬时的趣味反应",
+    facing: "front",
+    flipOnRightStage: false,
+    insertScenes: ["踩坑报错警示", "翻车自嘲", "避坑提醒气泡"],
+  },
+};
+
+export const shouldFlipDaimaoeggStagePose = (pose: DaimaoeggPose): boolean =>
+  DAIMAOEGG_POSE_META[pose].flipOnRightStage;
+
+// ============================================================================
+// 左下角主讲圆标（AdaiHostBadge）人脸裁切坐标 — 仅用于主 IP 3D 阿呆
+// ============================================================================
+
+/** 圆形主讲头像的头部裁切坐标系基准高度（3D 阿呆全身 Pose 统一高 1080px） */
 export const FACE_CROP_SOURCE_HEIGHT = 1080;
 
 export interface FaceCropBox {
   /** 头部水平中心 X（像素，基于 H=1080 全身图） */
   readonly cx: number;
-  /** 头顶基准 Y（像素，基于 H=1080 全身图；允许小负值以保留呆毛尖余量） */
+  /** 头顶基准 Y（像素，基于 H=1080 全身图） */
   readonly top: number;
   /** 正方形裁切边长（像素） */
   readonly size: number;
 }
 
-/** 新版「呆毛蛋」10 套 Pose 实测眼镜中心锁定裁切坐标（切换 Pose 零跳动） */
-export const DAIMAOEGG_FACE_CROP: Record<MascotPose, FaceCropBox> = {
-  "thumbs-up": { cx: 433, top: 0, size: 840 },
-  thinking: { cx: 406, top: 12, size: 840 },
-  "point-screen": { cx: 448, top: -15, size: 840 },
-  shrug: { cx: 531, top: 12, size: 840 },
-  "arms-crossed": { cx: 387, top: -20, size: 840 },
-  "hands-in-pockets": { cx: 414, top: -11, size: 840 },
-  heart: { cx: 396, top: -2, size: 840 },
-  wave: { cx: 442, top: 4, size: 840 },
-  shocked: { cx: 486, top: -1, size: 840 },
-  "scratch-head": { cx: 433, top: 0, size: 840 },
-};
-
-/** 旧版 3D 人形阿呆 10 套 Pose 实测头部裁切坐标 */
-export const LEGACY_ADAI_FACE_CROP: Record<MascotPose, FaceCropBox> = {
+/** 3D 阿呆 10 套 Pose 实测头部裁切坐标（核自 ymstar-remotion HostBadge.tsx） */
+export const ADAI_FACE_CROP: Record<AdaiPose, FaceCropBox> = {
   "thumbs-up": { cx: 202, top: 43, size: 235 },
   thinking: { cx: 175, top: 42, size: 235 },
   "point-screen": { cx: 128, top: 49, size: 235 },
@@ -413,22 +580,15 @@ export const LEGACY_ADAI_FACE_CROP: Record<MascotPose, FaceCropBox> = {
   "scratch-head": { cx: 208, top: 48, size: 235 },
 };
 
-/** 双角色圆形主讲头像裁切坐标表 */
-export const FACE_CROP = {
+/** 主讲圆标裁切配置（仅主 IP 3D 阿呆配置主讲圆标；呆毛蛋不设主讲圆标） */
+export const HOST_BADGE_FACE_CROP = {
+  character: "adai" as const,
   sourceHeight: FACE_CROP_SOURCE_HEIGHT,
-  daimaoegg: DAIMAOEGG_FACE_CROP,
-  "adai-legacy": LEGACY_ADAI_FACE_CROP,
-  /** 兼容别名 */
-  adai: LEGACY_ADAI_FACE_CROP,
+  poses: ADAI_FACE_CROP,
 } as const;
 
-export const getFaceCrop = (
-  character: MascotCharacterInput,
-  pose: MascotPose,
-): FaceCropBox =>
-  character === "daimaoegg"
-    ? DAIMAOEGG_FACE_CROP[pose]
-    : LEGACY_ADAI_FACE_CROP[pose];
+export const getHostBadgeFaceCrop = (pose: AdaiPose): FaceCropBox =>
+  ADAI_FACE_CROP[pose];
 
 /** 浅/深承载面自适应主强调色 */
 export const accentOn = (darkCarrier: boolean): string =>
@@ -444,6 +604,7 @@ export const mutedOn = (darkCarrier: boolean): string =>
 
 export const BRAND_TOKENS = {
   identity: BRAND_IDENTITY,
+  ipRoles: BRAND_IP_ROLES,
   colors: BRAND_COLORS,
   color: BRAND_COLOR_PALETTE,
   typography: BRAND_TYPOGRAPHY,
@@ -451,6 +612,7 @@ export const BRAND_TOKENS = {
   shadow: BRAND_SHADOW,
   motion: BRAND_MOTION,
   stage: BRAND_STAGE,
-  poses: MASCOT_POSE_META,
-  faceCrop: FACE_CROP,
+  adaiPoses: ADAI_POSE_META,
+  daimaoeggPoses: DAIMAOEGG_POSE_META,
+  hostBadgeFaceCrop: HOST_BADGE_FACE_CROP,
 } as const;

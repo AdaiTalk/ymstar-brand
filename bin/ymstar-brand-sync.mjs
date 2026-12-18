@@ -3,7 +3,7 @@
  * ymstar-brand-sync — 零依赖品牌资产同步 CLI
  *
  * 用法：
- *   ymstar-brand-sync --out <dir> [--preset all|remotion|web|daimaoegg|legacy]
+ *   ymstar-brand-sync --out <dir> [--preset all|remotion|web|adai|daimaoegg]
  *                     [--format png|webp|both] [--clean] [--dry-run]
  */
 
@@ -19,15 +19,15 @@ const PKG_JSON = JSON.parse(
   fs.readFileSync(path.join(PKG_ROOT, "package.json"), "utf8"),
 );
 
-const VALID_PRESETS = new Set(["all", "remotion", "web", "daimaoegg", "legacy"]);
+const VALID_PRESETS = new Set(["all", "remotion", "web", "adai", "daimaoegg"]);
 const VALID_FORMATS = new Set(["png", "webp", "both"]);
 
 const DEFAULT_FORMAT_BY_PRESET = {
   all: "both",
   remotion: "png",
   web: "webp",
+  adai: "both",
   daimaoegg: "both",
-  legacy: "png",
 };
 
 const HELP_TEXT = `
@@ -39,13 +39,13 @@ const HELP_TEXT = `
 选项:
   --out <dir>          目标输出目录（必填）
   --preset <name>      资产预设（默认: all）
-                         all       全部品牌资产（新旧形象 + 字标 + WebP + icons）
+                         all       全部品牌资产（主 IP 3D 阿呆 + 搭档 IP 呆毛蛋 + 字标 + WebP + icons）
                          remotion  Remotion public/brand/ 兼容目录结构（原图 PNG/JPG）
-                         web       站点轻量包（icons + 字标 + 头像 + 呆毛蛋四视图 WebP，~0.6MB）
-                         daimaoegg 新版呆毛蛋全套 + 字标 + icons
-                         legacy    旧版 3D 人形阿呆全套 + 字标
+                         web       站点轻量包（icons + 字标 + 双方头像 + 呆毛蛋四视图与 peek WebP，~0.8MB）
+                         adai      主 IP 3D 阿呆全套 + 字标 + 站点 icons
+                         daimaoegg 搭档 IP 呆毛蛋全套（含 10 套纯圆手 Pose）+ 字标
   --format <fmt>       图片格式: png | webp | both
-                         默认随 preset 自动选择（all/daimaoegg=both, remotion/legacy=png, web=webp）
+                         默认随 preset 自动选择（all/adai/daimaoegg=both, remotion=png, web=webp）
   --clean              同步前清空目标目录内已有文件
   --dry-run            仅预览将要同步的文件与体积，不写入磁盘
   --json               以 JSON 格式输出同步摘要
@@ -59,8 +59,8 @@ const HELP_TEXT = `
   # Next.js 知识站 / Astro 个人站（仅同步轻量 WebP + icons + 字标 + 头像）
   npx ymstar-brand-sync --preset web --out public/brand
 
-  # 全量同步并预览变更
-  npx ymstar-brand-sync --preset all --format both --out ./brand-assets --dry-run
+  # 仅同步主 IP 3D 阿呆全套
+  npx ymstar-brand-sync --preset adai --out ./adai-assets
 `.trim();
 
 function parseArgs(argv) {
@@ -143,11 +143,11 @@ function toRemotionRel(canonicalRel) {
   if (canonicalRel.startsWith("wordmarks/")) {
     return canonicalRel.slice("wordmarks/".length);
   }
-  if (canonicalRel.startsWith("mascots/adai-legacy/adai-3d-avatar")) {
-    return canonicalRel.slice("mascots/adai-legacy/".length);
+  if (canonicalRel.startsWith("mascots/adai/adai-3d-avatar")) {
+    return canonicalRel.slice("mascots/adai/".length);
   }
-  if (canonicalRel.startsWith("mascots/adai-legacy/")) {
-    return `mascot/${canonicalRel.slice("mascots/adai-legacy/".length)}`;
+  if (canonicalRel.startsWith("mascots/adai/")) {
+    return `mascot/${canonicalRel.slice("mascots/adai/".length)}`;
   }
   if (canonicalRel.startsWith("mascots/daimaoegg/")) {
     return `mascot/daimaoegg/${canonicalRel.slice("mascots/daimaoegg/".length)}`;
@@ -158,12 +158,16 @@ function toRemotionRel(canonicalRel) {
 function isWebLightweightSource(rel) {
   if (rel.startsWith("wordmarks/")) return true;
   if (
-    rel.startsWith("mascots/daimaoegg/daimaoegg-avatar-") ||
-    rel.startsWith("mascots/daimaoegg/daimaoegg-3d-")
+    rel.startsWith("mascots/adai/adai-3d-avatar") ||
+    rel === "mascots/adai/poses/thumbs-up-bust.png"
   ) {
     return true;
   }
-  if (rel.startsWith("mascots/adai-legacy/adai-3d-avatar")) {
+  if (
+    rel.startsWith("mascots/daimaoegg/daimaoegg-avatar-") ||
+    rel.startsWith("mascots/daimaoegg/daimaoegg-3d-") ||
+    rel === "mascots/daimaoegg/poses/peek-bust.png"
+  ) {
     return true;
   }
   return false;
@@ -210,14 +214,14 @@ function buildPlan({ preset, format }) {
   } else if (preset === "web") {
     selectedSources = sourceFiles.filter(isWebLightweightSource);
     includeIcons = true;
+  } else if (preset === "adai") {
+    selectedSources = sourceFiles.filter(
+      (f) => f.startsWith("wordmarks/") || f.startsWith("mascots/adai/"),
+    );
+    includeIcons = true;
   } else if (preset === "daimaoegg") {
     selectedSources = sourceFiles.filter(
       (f) => f.startsWith("wordmarks/") || f.startsWith("mascots/daimaoegg/"),
-    );
-    includeIcons = true;
-  } else if (preset === "legacy") {
-    selectedSources = sourceFiles.filter(
-      (f) => f.startsWith("wordmarks/") || f.startsWith("mascots/adai-legacy/"),
     );
     includeIcons = false;
   }

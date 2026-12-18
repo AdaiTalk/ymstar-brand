@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Full verification suite for @ymstar/brand:
- * 1. Zero runtime dependencies check
+ * 1. Zero runtime dependencies & package exports check
  * 2. TypeScript typecheck (`tsc --noEmit`)
- * 3. ESM + CJS dual-format smoke tests
+ * 3. ESM + CJS dual-format smoke tests (Dual-IP roles, split pose meta, Adai-only host badge crop)
  * 4. dist/tokens.css verification
  * 5. dist/manifest.json 100% coverage + zero orphans + Python PIL.Image.verify() on every image
- * 6. ymstar-brand-sync CLI real runs (--preset all, remotion, web, --dry-run, --clean) + temp cleanup
+ * 6. ymstar-brand-sync CLI real runs (--preset all|remotion|web|adai|daimaoegg, --dry-run, --clean) + temp cleanup
  */
 
 import assert from "node:assert/strict";
@@ -84,29 +84,46 @@ function main() {
       import assert from "node:assert/strict";
       import * as brand from "./dist/index.mjs";
       assert.equal(brand.BRAND_TOKENS.identity.name, "阿呆不废话");
-      assert.equal(brand.BRAND_COLORS.light.accent, "#0D7A6F");
-      assert.equal(brand.BRAND_COLORS.dark.accent, "#2BB5A4");
-      assert.equal(brand.FACE_CROP.daimaoegg["thumbs-up"].cx, 433);
-      assert.equal(brand.FACE_CROP["adai-legacy"]["thumbs-up"].cx, 202);
+      assert.equal(brand.BRAND_TOKENS.identity.siteDomain, "knowledge.ymstar.cn");
+      assert.equal(brand.BRAND_IP_ROLES.adai.role, "primary");
+      assert.equal(brand.BRAND_IP_ROLES.adai.hasHostBadge, true);
+      assert.equal(brand.BRAND_IP_ROLES.daimaoegg.role, "partner");
+      assert.equal(brand.BRAND_IP_ROLES.daimaoegg.hasHostBadge, false);
+      assert.equal("DAIMAOEGG_FACE_CROP" in brand, false, "DAIMAOEGG_FACE_CROP must be removed");
+      assert.equal(brand.HOST_BADGE_FACE_CROP.character, "adai");
+      assert.equal(brand.ADAI_FACE_CROP["thumbs-up"].cx, 202);
+      assert.equal(brand.ADAI_FACE_CROP["point-screen"].top, 49);
+      assert.equal(brand.ADAI_POSES.length, 10);
+      assert.equal(brand.DAIMAOEGG_POSES.length, 10);
+      assert.equal(brand.DAIMAOEGG_POSE_META.peek.labelZh, "探头观察");
+      assert.equal(brand.DAIMAOEGG_POSE_META.guide.flipOnRightStage, true);
       assert.equal(brand.pickCoverPose("震惊！AI 暴涨 10 倍"), "shocked");
       assert.equal(brand.pickCoverPose("手把手搭建工作流"), "point-screen");
       assert.equal(brand.shouldFlipCoverPose("point-screen"), true);
       assert.equal(brand.shouldFlipCoverPose("thumbs-up"), false);
       assert.equal(
-        brand.resolveDaimaoeggPose("thumbs-up", "bust", { basePath: "/brand", format: "webp" }),
-        "/brand/web/webp/mascots/daimaoegg/poses/thumbs-up-bust.webp"
+        brand.resolveAdaiPose("thumbs-up", "bust", { basePath: "/brand", format: "webp" }),
+        "/brand/web/webp/mascots/adai/poses/thumbs-up-bust.webp"
       );
       assert.equal(
-        brand.resolveDaimaoeggPose("thumbs-up", "bust", { basePath: "brand", layout: "remotion" }),
-        "brand/mascot/daimaoegg/poses/thumbs-up-bust.png"
+        brand.resolveAdaiPose("thumbs-up", "bust", { basePath: "brand", layout: "remotion" }),
+        "brand/mascot/poses/thumbs-up-bust.png"
       );
       assert.equal(
-        brand.resolveWordmark("corner-light", { baseUrl: "https://cdn.adai.dev/brand/", format: "webp" }),
-        "https://cdn.adai.dev/brand/web/webp/wordmarks/adai-corner-light.webp"
+        brand.resolveDaimaoeggPose("peek", "bust", { basePath: "/brand", format: "webp" }),
+        "/brand/web/webp/mascots/daimaoegg/poses/peek-bust.webp"
+      );
+      assert.equal(
+        brand.resolveDaimaoeggPose("guide", "full", { basePath: "brand", layout: "remotion" }),
+        "brand/mascot/daimaoegg/poses/guide.png"
+      );
+      assert.equal(
+        brand.resolveWordmark("corner-light", { baseUrl: "https://cdn.ymstar.cn/brand/", format: "webp" }),
+        "https://cdn.ymstar.cn/brand/web/webp/wordmarks/adai-corner-light.webp"
       );
       const r = brand.createBrandResolver({ basePath: "/brand", format: "webp" });
-      assert.equal(r.webIcon("og-daimaoegg-card"), "/brand/web/icons/og-daimaoegg-card.png");
-      assert.equal(r.legacyAdaiAvatar("dark", { format: "png" }), "/brand/mascots/adai-legacy/adai-3d-avatar.png");
+      assert.equal(r.webIcon("og-brand-card"), "/brand/web/icons/og-brand-card.png");
+      assert.equal(r.adaiAvatar("mint", { format: "png" }), "/brand/mascots/adai/adai-3d-avatar-mint.png");
     `;
     runCmd(process.execPath, ["--input-type=module", "-e", script]);
   });
@@ -118,11 +135,15 @@ function main() {
       const brand = require("./dist/index.cjs");
       assert.equal(brand.BRAND_TOKENS.identity.slogan, "复杂的事，一句说清");
       assert.equal(brand.BRAND_COLOR_PALETTE.gold, "#F2C94C");
-      assert.equal(brand.DAIMAOEGG_FACE_CROP["point-screen"].top, -15);
+      assert.equal(brand.getHostBadgeFaceCrop("shrug").cx, 251);
       assert.equal(brand.pickCoverPose("没有关键词的普通标题"), "arms-crossed");
       assert.equal(
-        brand.resolveLegacyAdaiView("front", { basePath: "brand", layout: "remotion" }),
+        brand.resolveAdaiView("front", { basePath: "brand", layout: "remotion" }),
         "brand/mascot/adai-3d-front.png"
+      );
+      assert.equal(
+        brand.resolveDaimaoeggPose("sweat", "bust", { basePath: "brand", layout: "remotion" }),
+        "brand/mascot/daimaoegg/poses/sweat-bust.png"
       );
     `;
     runCmd(process.execPath, ["-e", script]);
@@ -168,7 +189,12 @@ function main() {
       `Expected >=60% WebP savings, got ${manifest.summary.webpSavingsPercent}%`,
     );
 
-    // Every source asset has a valid WebP mirror
+    // Ensure zero old paths remain
+    assert.ok(
+      !manifestPaths.some((p) => p.includes("adai-legacy") || p.includes("og-daimaoegg-card")),
+      "Found deprecated path in manifest.json",
+    );
+
     for (const item of manifest.assets) {
       if (item.path.startsWith("wordmarks/") || item.path.startsWith("mascots/")) {
         assert.ok(item.webpPath, `Missing webpPath for ${item.path}`);
@@ -176,7 +202,6 @@ function main() {
       }
     }
 
-    // Cross-verify every image with Python PIL.Image.verify() + load() + dimensions
     const pyCode = `
 import json, os, sys
 from PIL import Image
@@ -187,10 +212,8 @@ assets_dir = os.path.join(root, "assets")
 
 for entry in manifest["assets"]:
     full = os.path.join(assets_dir, entry["path"])
-    # 1. verify()
     with Image.open(full) as im:
         im.verify()
-    # 2. reopen & decode pixels + cross-check dimensions
     with Image.open(full) as im:
         im.load()
         assert im.width == entry["width"], f"width mismatch on {entry['path']}: {im.width} != {entry['width']}"
@@ -198,9 +221,12 @@ for entry in manifest["assets"]:
         if entry["path"] == "web/icons/favicon.ico":
             ico_sizes = sorted(im.info.get("sizes", set()))
             assert (16, 16) in ico_sizes and (32, 32) in ico_sizes and (48, 48) in ico_sizes, f"favicon.ico missing sizes: {ico_sizes}"
-        if entry["path"] == "web/icons/og-daimaoegg-card.png":
+        if entry["path"] == "web/icons/og-brand-card.png":
             assert (im.width, im.height) == (1200, 630), f"OG card bad size: {im.size}"
-        # Verify WebP mirror preserves alpha whenever source has any transparency
+        if entry["path"].startswith("mascots/daimaoegg/poses/") and entry["path"].endswith("-bust.png"):
+            assert im.height == 540, f"Daimaoegg bust height mismatch: {entry['path']}={im.height}"
+            bot = im.getchannel("A").crop((0, 539, im.width, 540)).getbbox()
+            assert bot is not None, f"Daimaoegg bust bottom not flush: {entry['path']}"
         if entry.get("webpPath"):
             has_transparency = False
             if im.mode in ("RGBA", "LA"):
@@ -220,7 +246,7 @@ print(f"PIL verified {len(manifest['assets'])} images")
   });
 
   // 7. ymstar-brand-sync CLI tests on temp dirs + cleanup
-  step("ymstar-brand-sync CLI (--preset all|remotion|web, --dry-run, --clean)", () => {
+  step("ymstar-brand-sync CLI (--preset all|remotion|web|adai|daimaoegg, --dry-run, --clean)", () => {
     const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "ymstar-brand-verify-"));
     try {
       // dry-run should NOT create directory
@@ -251,7 +277,10 @@ print(f"PIL verified {len(manifest['assets'])} images")
         "mascot/poses/thumbs-up-bust.png",
         "mascot/daimaoegg/daimaoegg-3d-front.png",
         "mascot/daimaoegg/daimaoegg-avatar-mint.png",
-        "mascot/daimaoegg/poses/thumbs-up-bust.png",
+        "mascot/daimaoegg/poses/peek-bust.png",
+        "mascot/daimaoegg/poses/happy.png",
+        "mascot/daimaoegg/poses/guide.png",
+        "mascot/daimaoegg/poses/sweat-bust.png",
       ]) {
         assert.ok(fs.existsSync(path.join(remOut, expected)), `Missing remotion file: ${expected}`);
       }
@@ -264,12 +293,23 @@ print(f"PIL verified {len(manifest['assets'])} images")
         runCmd(process.execPath, [CLI_BIN, "--preset", "web", "--out", webOut, "--clean", "--json"]),
       );
       const webFiles = walkRelativeFiles(webOut);
-      assert.equal(webFiles.length, 19);
+      assert.equal(webFiles.length, 21);
       assert.equal(fs.existsSync(path.join(webOut, "stale-file.txt")), false, "--clean must remove stale files");
       assert.ok(webJson.totalBytes < 1_500_000, `web preset should be <1.5MB, got ${webJson.totalBytes}`);
       assert.ok(fs.existsSync(path.join(webOut, "web/icons/favicon.ico")));
-      assert.ok(fs.existsSync(path.join(webOut, "web/icons/og-daimaoegg-card.png")));
-      assert.ok(fs.existsSync(path.join(webOut, "web/webp/mascots/daimaoegg/daimaoegg-avatar-mint.webp")));
+      assert.ok(fs.existsSync(path.join(webOut, "web/icons/og-brand-card.png")));
+      assert.ok(fs.existsSync(path.join(webOut, "web/webp/mascots/adai/adai-3d-avatar-mint.webp")));
+      assert.ok(fs.existsSync(path.join(webOut, "web/webp/mascots/daimaoegg/poses/peek-bust.webp")));
+
+      // --preset adai
+      const adaiOut = path.join(tmpBase, "adai");
+      runCmd(process.execPath, [CLI_BIN, "--preset", "adai", "--out", adaiOut]);
+      assert.equal(walkRelativeFiles(adaiOut).length, 63); // 28*2 + 7 icons
+
+      // --preset daimaoegg
+      const eggOut = path.join(tmpBase, "daimaoegg");
+      runCmd(process.execPath, [CLI_BIN, "--preset", "daimaoegg", "--out", eggOut]);
+      assert.equal(walkRelativeFiles(eggOut).length, 64); // 32*2
     } finally {
       fs.rmSync(tmpBase, { recursive: true, force: true });
     }

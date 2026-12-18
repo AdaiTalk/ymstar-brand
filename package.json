@@ -1,7 +1,7 @@
 {
   "name": "@ymstar/brand",
   "version": "1.0.0",
-  "description": "阿呆不废话（呆毛蛋 & 3D 人形阿呆）跨项目品牌资产与设计令牌包",
+  "description": "阿呆不废话（主 IP 3D 阿呆 + 搭档 IP 呆毛蛋）跨项目品牌资产与设计令牌包",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,

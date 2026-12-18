@@ -2,17 +2,52 @@
  * @ymstar/brand — 强类型品牌资产路径注册表与跨端解析器
  *
  * 所有规范路径均相对于仓库 `assets/` 目录：
- * - `wordmarks/...`
- * - `mascots/daimaoegg/...`
- * - `mascots/adai-legacy/...`
+ * - `wordmarks/...`（公共干笔刷字标）
+ * - `mascots/adai/...`（主 IP · 3D 阿呆：三视图、主头像、10 套全身/半身 Pose）
+ * - `mascots/daimaoegg/...`（搭档 IP · 呆毛蛋：四视图、辅助头像、影棚主图、设计稿、10 套纯圆手全身/半身 Pose）
  * - `web/webp/...`（与 wordmarks & mascots 严格镜像的 WebP 轻量化版本）
- * - `web/icons/...`（多尺寸 favicon、apple-touch-icon、PWA icon 与 1200×630 OG 卡）
+ * - `web/icons/...`（基于 3D 阿呆薄荷主头像生成的多尺寸 Favicon/PWA 图标与 1200×630 双 IP 品牌 OG 卡）
  */
 export const BRAND_ASSET_PATHS = {
     wordmarks: {
         "brush-banner": "wordmarks/adai-brush-banner.png",
         "corner-light": "wordmarks/adai-corner-light.png",
         "corner-dark": "wordmarks/adai-corner-dark.png",
+    },
+    adai: {
+        views: {
+            front: "mascots/adai/adai-3d-front.png",
+            side: "mascots/adai/adai-3d-side.png",
+            back: "mascots/adai/adai-3d-back.png",
+        },
+        poses: {
+            "arms-crossed": "mascots/adai/poses/arms-crossed.png",
+            "point-screen": "mascots/adai/poses/point-screen.png",
+            shrug: "mascots/adai/poses/shrug.png",
+            thinking: "mascots/adai/poses/thinking.png",
+            "thumbs-up": "mascots/adai/poses/thumbs-up.png",
+            "hands-in-pockets": "mascots/adai/poses/hands-in-pockets.png",
+            heart: "mascots/adai/poses/heart.png",
+            wave: "mascots/adai/poses/wave.png",
+            shocked: "mascots/adai/poses/shocked.png",
+            "scratch-head": "mascots/adai/poses/scratch-head.png",
+        },
+        poseBusts: {
+            "arms-crossed": "mascots/adai/poses/arms-crossed-bust.png",
+            "point-screen": "mascots/adai/poses/point-screen-bust.png",
+            shrug: "mascots/adai/poses/shrug-bust.png",
+            thinking: "mascots/adai/poses/thinking-bust.png",
+            "thumbs-up": "mascots/adai/poses/thumbs-up-bust.png",
+            "hands-in-pockets": "mascots/adai/poses/hands-in-pockets-bust.png",
+            heart: "mascots/adai/poses/heart-bust.png",
+            wave: "mascots/adai/poses/wave-bust.png",
+            shocked: "mascots/adai/poses/shocked-bust.png",
+            "scratch-head": "mascots/adai/poses/scratch-head-bust.png",
+        },
+        avatars: {
+            dark: "mascots/adai/adai-3d-avatar.png",
+            mint: "mascots/adai/adai-3d-avatar-mint.png",
+        },
     },
     daimaoegg: {
         views: {
@@ -22,28 +57,28 @@ export const BRAND_ASSET_PATHS = {
             back: "mascots/daimaoegg/daimaoegg-3d-back.png",
         },
         poses: {
-            "arms-crossed": "mascots/daimaoegg/poses/arms-crossed.png",
-            "point-screen": "mascots/daimaoegg/poses/point-screen.png",
-            shrug: "mascots/daimaoegg/poses/shrug.png",
+            happy: "mascots/daimaoegg/poses/happy.png",
+            guide: "mascots/daimaoegg/poses/guide.png",
+            proud: "mascots/daimaoegg/poses/proud.png",
             thinking: "mascots/daimaoegg/poses/thinking.png",
-            "thumbs-up": "mascots/daimaoegg/poses/thumbs-up.png",
-            "hands-in-pockets": "mascots/daimaoegg/poses/hands-in-pockets.png",
+            shrug: "mascots/daimaoegg/poses/shrug.png",
+            peek: "mascots/daimaoegg/poses/peek.png",
             heart: "mascots/daimaoegg/poses/heart.png",
             wave: "mascots/daimaoegg/poses/wave.png",
             shocked: "mascots/daimaoegg/poses/shocked.png",
-            "scratch-head": "mascots/daimaoegg/poses/scratch-head.png",
+            sweat: "mascots/daimaoegg/poses/sweat.png",
         },
         poseBusts: {
-            "arms-crossed": "mascots/daimaoegg/poses/arms-crossed-bust.png",
-            "point-screen": "mascots/daimaoegg/poses/point-screen-bust.png",
-            shrug: "mascots/daimaoegg/poses/shrug-bust.png",
+            happy: "mascots/daimaoegg/poses/happy-bust.png",
+            guide: "mascots/daimaoegg/poses/guide-bust.png",
+            proud: "mascots/daimaoegg/poses/proud-bust.png",
             thinking: "mascots/daimaoegg/poses/thinking-bust.png",
-            "thumbs-up": "mascots/daimaoegg/poses/thumbs-up-bust.png",
-            "hands-in-pockets": "mascots/daimaoegg/poses/hands-in-pockets-bust.png",
+            shrug: "mascots/daimaoegg/poses/shrug-bust.png",
+            peek: "mascots/daimaoegg/poses/peek-bust.png",
             heart: "mascots/daimaoegg/poses/heart-bust.png",
             wave: "mascots/daimaoegg/poses/wave-bust.png",
             shocked: "mascots/daimaoegg/poses/shocked-bust.png",
-            "scratch-head": "mascots/daimaoegg/poses/scratch-head-bust.png",
+            sweat: "mascots/daimaoegg/poses/sweat-bust.png",
         },
         avatars: {
             dark: "mascots/daimaoegg/daimaoegg-avatar-dark.png",
@@ -53,41 +88,6 @@ export const BRAND_ASSET_PATHS = {
         studioFront: "mascots/daimaoegg/daimaoegg-studio-front.png",
         designSheet: "mascots/daimaoegg/daimaoegg-design-sheet.jpg",
     },
-    legacyAdai: {
-        views: {
-            front: "mascots/adai-legacy/adai-3d-front.png",
-            side: "mascots/adai-legacy/adai-3d-side.png",
-            back: "mascots/adai-legacy/adai-3d-back.png",
-        },
-        poses: {
-            "arms-crossed": "mascots/adai-legacy/poses/arms-crossed.png",
-            "point-screen": "mascots/adai-legacy/poses/point-screen.png",
-            shrug: "mascots/adai-legacy/poses/shrug.png",
-            thinking: "mascots/adai-legacy/poses/thinking.png",
-            "thumbs-up": "mascots/adai-legacy/poses/thumbs-up.png",
-            "hands-in-pockets": "mascots/adai-legacy/poses/hands-in-pockets.png",
-            heart: "mascots/adai-legacy/poses/heart.png",
-            wave: "mascots/adai-legacy/poses/wave.png",
-            shocked: "mascots/adai-legacy/poses/shocked.png",
-            "scratch-head": "mascots/adai-legacy/poses/scratch-head.png",
-        },
-        poseBusts: {
-            "arms-crossed": "mascots/adai-legacy/poses/arms-crossed-bust.png",
-            "point-screen": "mascots/adai-legacy/poses/point-screen-bust.png",
-            shrug: "mascots/adai-legacy/poses/shrug-bust.png",
-            thinking: "mascots/adai-legacy/poses/thinking-bust.png",
-            "thumbs-up": "mascots/adai-legacy/poses/thumbs-up-bust.png",
-            "hands-in-pockets": "mascots/adai-legacy/poses/hands-in-pockets-bust.png",
-            heart: "mascots/adai-legacy/poses/heart-bust.png",
-            wave: "mascots/adai-legacy/poses/wave-bust.png",
-            shocked: "mascots/adai-legacy/poses/shocked-bust.png",
-            "scratch-head": "mascots/adai-legacy/poses/scratch-head-bust.png",
-        },
-        avatars: {
-            dark: "mascots/adai-legacy/adai-3d-avatar.png",
-            mint: "mascots/adai-legacy/adai-3d-avatar-mint.png",
-        },
-    },
     webIcons: {
         "favicon-ico": "web/icons/favicon.ico",
         "favicon-16": "web/icons/favicon-16x16.png",
@@ -95,7 +95,7 @@ export const BRAND_ASSET_PATHS = {
         "apple-touch-icon": "web/icons/apple-touch-icon.png",
         "icon-192": "web/icons/icon-192.png",
         "icon-512": "web/icons/icon-512.png",
-        "og-daimaoegg-card": "web/icons/og-daimaoegg-card.png",
+        "og-brand-card": "web/icons/og-brand-card.png",
     },
 };
 /** 将规范路径映射为 Remotion `public/brand/` 兼容相对路径 */
@@ -104,11 +104,11 @@ export const toRemotionRelativePath = (canonicalPath) => {
     if (clean.startsWith("wordmarks/")) {
         return clean.slice("wordmarks/".length);
     }
-    if (clean.startsWith("mascots/adai-legacy/adai-3d-avatar")) {
-        return clean.slice("mascots/adai-legacy/".length);
+    if (clean.startsWith("mascots/adai/adai-3d-avatar")) {
+        return clean.slice("mascots/adai/".length);
     }
-    if (clean.startsWith("mascots/adai-legacy/")) {
-        return `mascot/${clean.slice("mascots/adai-legacy/".length)}`;
+    if (clean.startsWith("mascots/adai/")) {
+        return `mascot/${clean.slice("mascots/adai/".length)}`;
     }
     if (clean.startsWith("mascots/daimaoegg/")) {
         return `mascot/daimaoegg/${clean.slice("mascots/daimaoegg/".length)}`;
@@ -138,9 +138,7 @@ const joinPrefix = (prefix, relPath) => {
     }
     return `${cleanPrefix}/${cleanRel}`;
 };
-/**
- * 通用品牌资产路径解析器（纯函数，无框架依赖）。
- */
+/** 通用品牌资产路径解析器（纯函数，无框架依赖） */
 export const resolveBrandAsset = (assetPath, options = {}) => {
     const { basePath, baseUrl, format = "png", layout = "canonical" } = options;
     let rel = assetPath.replace(/^\/+/, "");
@@ -154,42 +152,41 @@ export const resolveBrandAsset = (assetPath, options = {}) => {
     return joinPrefix(prefix, rel);
 };
 export const resolveWordmark = (variant = "corner-light", options) => resolveBrandAsset(BRAND_ASSET_PATHS.wordmarks[variant], options);
+/** 主 IP · 3D 阿呆三视图解析（仅作 AI 一致性参考） */
+export const resolveAdaiView = (view = "front", options) => resolveBrandAsset(BRAND_ASSET_PATHS.adai.views[view], options);
+/** 主 IP · 3D 阿呆 10 套情绪 Pose 解析（封面 / 片尾 / 主讲圆标） */
+export const resolveAdaiPose = (pose, variant = "full", options) => resolveBrandAsset(variant === "bust"
+    ? BRAND_ASSET_PATHS.adai.poseBusts[pose]
+    : BRAND_ASSET_PATHS.adai.poses[pose], options);
+/** 主 IP · 3D 阿呆官方主头像解析 */
+export const resolveAdaiAvatar = (variant = "mint", options) => resolveBrandAsset(BRAND_ASSET_PATHS.adai.avatars[variant], options);
+/** 搭档 IP · 呆毛蛋四视图解析 */
 export const resolveDaimaoeggView = (view = "front", options) => resolveBrandAsset(BRAND_ASSET_PATHS.daimaoegg.views[view], options);
+/** 搭档 IP · 呆毛蛋 10 套纯圆手视频穿插 Pose 解析 */
 export const resolveDaimaoeggPose = (pose, variant = "full", options) => resolveBrandAsset(variant === "bust"
     ? BRAND_ASSET_PATHS.daimaoegg.poseBusts[pose]
     : BRAND_ASSET_PATHS.daimaoegg.poses[pose], options);
+/** 搭档 IP · 呆毛蛋辅助方形头像解析 */
 export const resolveDaimaoeggAvatar = (variant = "mint", options) => resolveBrandAsset(BRAND_ASSET_PATHS.daimaoegg.avatars[variant], options);
 export const resolveDaimaoeggStudioFront = (options) => resolveBrandAsset(BRAND_ASSET_PATHS.daimaoegg.studioFront, options);
 export const resolveDaimaoeggDesignSheet = (options) => resolveBrandAsset(BRAND_ASSET_PATHS.daimaoegg.designSheet, options);
-export const resolveLegacyAdaiView = (view = "front", options) => resolveBrandAsset(BRAND_ASSET_PATHS.legacyAdai.views[view], options);
-export const resolveLegacyAdaiPose = (pose, variant = "full", options) => resolveBrandAsset(variant === "bust"
-    ? BRAND_ASSET_PATHS.legacyAdai.poseBusts[pose]
-    : BRAND_ASSET_PATHS.legacyAdai.poses[pose], options);
-export const resolveLegacyAdaiAvatar = (variant = "mint", options) => resolveBrandAsset(BRAND_ASSET_PATHS.legacyAdai.avatars[variant], options);
-/**
- * 统一角色 Pose 解析器：支持新版 `"daimaoegg"` 与旧版 `"adai-legacy"`（兼容别名 `"adai"`）。
- */
-export const resolveMascotPose = (pose, variant = "full", mascot = "daimaoegg", options) => mascot === "daimaoegg"
-    ? resolveDaimaoeggPose(pose, variant, options)
-    : resolveLegacyAdaiPose(pose, variant, options);
 export const resolveWebIcon = (icon, options) => resolveBrandAsset(BRAND_ASSET_PATHS.webIcons[icon], options);
 /**
- * 创建一个绑定默认前缀/格式的解析器集合，适合在 Next.js / Astro / Remotion 项目中初始化一次全局复用。
+ * 创建绑定默认前缀与格式的解析器集合，适合在 Next.js / Astro / Remotion 项目中初始化一次全局复用。
  */
 export const createBrandResolver = (defaultOptions = {}) => {
     const merge = (override) => override ? { ...defaultOptions, ...override } : defaultOptions;
     return {
         asset: (path, override) => resolveBrandAsset(path, merge(override)),
         wordmark: (variant, override) => resolveWordmark(variant, merge(override)),
+        adaiView: (view, override) => resolveAdaiView(view, merge(override)),
+        adaiPose: (pose, variant, override) => resolveAdaiPose(pose, variant, merge(override)),
+        adaiAvatar: (variant, override) => resolveAdaiAvatar(variant, merge(override)),
         daimaoeggView: (view, override) => resolveDaimaoeggView(view, merge(override)),
         daimaoeggPose: (pose, variant, override) => resolveDaimaoeggPose(pose, variant, merge(override)),
         daimaoeggAvatar: (variant, override) => resolveDaimaoeggAvatar(variant, merge(override)),
         daimaoeggStudioFront: (override) => resolveDaimaoeggStudioFront(merge(override)),
         daimaoeggDesignSheet: (override) => resolveDaimaoeggDesignSheet(merge(override)),
-        legacyAdaiView: (view, override) => resolveLegacyAdaiView(view, merge(override)),
-        legacyAdaiPose: (pose, variant, override) => resolveLegacyAdaiPose(pose, variant, merge(override)),
-        legacyAdaiAvatar: (variant, override) => resolveLegacyAdaiAvatar(variant, merge(override)),
-        mascotPose: (pose, variant, mascot, override) => resolveMascotPose(pose, variant, mascot, merge(override)),
         webIcon: (icon, override) => resolveWebIcon(icon, merge(override)),
     };
 };

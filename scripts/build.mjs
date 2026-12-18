@@ -193,10 +193,10 @@ function walkFiles(dir) {
 
 function classifyAsset(relPath) {
   if (relPath.startsWith("wordmarks/")) return "wordmark";
+  if (relPath.startsWith("mascots/adai/poses/")) return "adai-pose";
+  if (relPath.startsWith("mascots/adai/")) return "adai";
   if (relPath.startsWith("mascots/daimaoegg/poses/")) return "daimaoegg-pose";
   if (relPath.startsWith("mascots/daimaoegg/")) return "daimaoegg";
-  if (relPath.startsWith("mascots/adai-legacy/poses/")) return "legacy-adai-pose";
-  if (relPath.startsWith("mascots/adai-legacy/")) return "legacy-adai";
   if (relPath.startsWith("web/icons/")) return "web-icon";
   if (relPath.startsWith("web/webp/")) return "web-webp";
   return "other";

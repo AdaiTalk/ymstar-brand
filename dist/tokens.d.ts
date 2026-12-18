@@ -3,6 +3,10 @@
  *
  * 零运行时依赖、框架无关：供 ymstar-remotion、ymstar-knowledge（Next.js）、个人网站（Astro）统一复用。
  *
+ * 双 IP 协同体系（主辅组合，共同使用）：
+ * - 主 IP · 3D 阿呆（`adai`）：负责视频封面、固定片尾、左下角主讲圆标（AdaiHostBadge）、品牌主视觉与主头像
+ * - 搭档 IP · 呆毛蛋（`daimaoegg`）：负责穿插出现在视频正片中（情绪反应、探头观察、侧身引导、互动彩蛋），不设主讲圆标
+ *
  * 视觉体系：
  * - 浅色主轨「纸与青玉 × 点睛金」：宣纸暖白 (#F5F7F4) + 翡翠青玉 (#0D7A6F) + 点睛金 (#F2C94C)
  * - 深色副轨「深海墨青」：深海墨青 (#0C1311 / #131D1A) + 冰川薄荷翡 (#2BB5A4) + 点睛金 (#F2C94C)
@@ -13,12 +17,25 @@ export declare const BRAND_IDENTITY: {
     readonly handle: "@阿呆不废话";
     readonly slogan: "复杂的事，一句说清";
     readonly motto: "一句废话都不多";
-    readonly siteDomain: "adai.dev";
+    readonly siteDomain: "knowledge.ymstar.cn";
     readonly siteLabel: "阿呆知识站 · 笔记 / Skill / 实战包免费领";
     readonly blogDomain: "ymstar.cn";
-    readonly mascotPrimary: "daimaoegg";
-    readonly mascotLegacy: "adai-legacy";
+    readonly primaryIp: "adai";
+    readonly partnerIp: "daimaoegg";
 };
+export type BrandIpId = "adai" | "daimaoegg";
+export interface BrandIpRoleSpec {
+    readonly id: BrandIpId;
+    readonly name: string;
+    readonly role: "primary" | "partner";
+    readonly titleZh: string;
+    readonly summary: string;
+    readonly responsibilities: readonly string[];
+    readonly hasHostBadge: boolean;
+    readonly poseCount: number;
+}
+/** 双 IP 协同定位与分工声明 */
+export declare const BRAND_IP_ROLES: Record<BrandIpId, BrandIpRoleSpec>;
 export declare const BRAND_COLORS: {
     readonly light: {
         readonly canvas: "#F5F7F4";
@@ -64,7 +81,7 @@ export declare const BRAND_COLORS: {
         readonly midAmber: "#B4690E";
     };
 };
-/** 扁平色板（与 ymstar-remotion 的 ADAI_TOKENS.color 键名 1:1 对齐，方便直接迁移） */
+/** 扁平色板（与 ymstar-remotion 的 ADAI_TOKENS.color 键名 1:1 对齐） */
 export declare const BRAND_COLOR_PALETTE: {
     readonly canvasLight: "#F5F7F4";
     readonly canvasMineral: "#F5F7F4";
@@ -249,15 +266,11 @@ export declare const BRAND_STAGE: {
         readonly safeBottomY: 1640;
     };
 };
-/** 10 套标准情绪 Pose 键名（新版呆毛蛋与旧版 3D 人形阿呆 1:1 语义对齐） */
-export declare const MASCOT_POSES: readonly ["arms-crossed", "point-screen", "shrug", "thinking", "thumbs-up", "hands-in-pockets", "heart", "wave", "shocked", "scratch-head"];
-export type MascotPose = (typeof MASCOT_POSES)[number];
-export type MascotCharacter = "daimaoegg" | "adai-legacy";
-/** 兼容旧版 ymstar-remotion 角色入参别名（"adai" 等价于 "adai-legacy"） */
-export type MascotCharacterInput = MascotCharacter | "adai";
 export type BrandVisualMode = "daylight" | "intelligence";
-export interface MascotPoseMeta {
-    readonly key: MascotPose;
+export declare const ADAI_POSES: readonly ["thumbs-up", "point-screen", "arms-crossed", "thinking", "shrug", "hands-in-pockets", "heart", "wave", "shocked", "scratch-head"];
+export type AdaiPose = (typeof ADAI_POSES)[number];
+export interface AdaiPoseMeta {
+    readonly key: AdaiPose;
     readonly labelZh: string;
     readonly summary: string;
     readonly facing: "front" | "right";
@@ -267,40 +280,50 @@ export interface MascotPoseMeta {
     readonly coverPriority: number;
     /** 封面文案自动触发关键词（源自 CoverKit COVER_POSE_RULES） */
     readonly coverKeywords: readonly string[];
-    /** 是否忽略大小写匹配英文关键词 */
     readonly caseInsensitive?: boolean;
 }
-export declare const MASCOT_POSE_META: Record<MascotPose, MascotPoseMeta>;
+export declare const ADAI_POSE_META: Record<AdaiPose, AdaiPoseMeta>;
 /**
- * 按封面标题与副文案自动挑选最契合的情绪 Pose。
+ * 按封面标题与副文案自动挑选最契合的 3D 阿呆封面 Pose。
  * 优先匹配标题，再回退到标题 + 副文案，都未命中时兜底返回 `"arms-crossed"`。
  */
-export declare const pickCoverPose: (title: string, rest?: string) => MascotPose;
-/** 封面右侧锚点是否应水平翻转该 Pose（当前仅 point-screen 朝右，需翻转指向左侧标题/窗口） */
-export declare const shouldFlipCoverPose: (pose: MascotPose) => boolean;
-/** 圆形主讲头像的头部裁切坐标系基准高度（全身 Pose 统一高 1080px） */
+export declare const pickCoverPose: (title: string, rest?: string) => AdaiPose;
+/** 封面右侧锚点是否应水平翻转该 3D 阿呆 Pose（point-screen 朝右，需翻转指向左侧标题/窗口） */
+export declare const shouldFlipCoverPose: (pose: AdaiPose) => boolean;
+export declare const DAIMAOEGG_POSES: readonly ["happy", "guide", "proud", "thinking", "shrug", "peek", "heart", "wave", "shocked", "sweat"];
+export type DaimaoeggPose = (typeof DAIMAOEGG_POSES)[number];
+export interface DaimaoeggPoseMeta {
+    readonly key: DaimaoeggPose;
+    readonly labelZh: string;
+    readonly gesture: string;
+    readonly summary: string;
+    readonly facing: "front" | "right";
+    /** 穿插在画面右侧时是否建议水平镜像以朝向左侧主体 */
+    readonly flipOnRightStage: boolean;
+    /** 典型视频正片穿插使用场景 */
+    readonly insertScenes: readonly string[];
+}
+export declare const DAIMAOEGG_POSE_META: Record<DaimaoeggPose, DaimaoeggPoseMeta>;
+export declare const shouldFlipDaimaoeggStagePose: (pose: DaimaoeggPose) => boolean;
+/** 圆形主讲头像的头部裁切坐标系基准高度（3D 阿呆全身 Pose 统一高 1080px） */
 export declare const FACE_CROP_SOURCE_HEIGHT = 1080;
 export interface FaceCropBox {
     /** 头部水平中心 X（像素，基于 H=1080 全身图） */
     readonly cx: number;
-    /** 头顶基准 Y（像素，基于 H=1080 全身图；允许小负值以保留呆毛尖余量） */
+    /** 头顶基准 Y（像素，基于 H=1080 全身图） */
     readonly top: number;
     /** 正方形裁切边长（像素） */
     readonly size: number;
 }
-/** 新版「呆毛蛋」10 套 Pose 实测眼镜中心锁定裁切坐标（切换 Pose 零跳动） */
-export declare const DAIMAOEGG_FACE_CROP: Record<MascotPose, FaceCropBox>;
-/** 旧版 3D 人形阿呆 10 套 Pose 实测头部裁切坐标 */
-export declare const LEGACY_ADAI_FACE_CROP: Record<MascotPose, FaceCropBox>;
-/** 双角色圆形主讲头像裁切坐标表 */
-export declare const FACE_CROP: {
+/** 3D 阿呆 10 套 Pose 实测头部裁切坐标（核自 ymstar-remotion HostBadge.tsx） */
+export declare const ADAI_FACE_CROP: Record<AdaiPose, FaceCropBox>;
+/** 主讲圆标裁切配置（仅主 IP 3D 阿呆配置主讲圆标；呆毛蛋不设主讲圆标） */
+export declare const HOST_BADGE_FACE_CROP: {
+    readonly character: "adai";
     readonly sourceHeight: 1080;
-    readonly daimaoegg: Record<"arms-crossed" | "point-screen" | "shrug" | "thinking" | "thumbs-up" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", FaceCropBox>;
-    readonly "adai-legacy": Record<"arms-crossed" | "point-screen" | "shrug" | "thinking" | "thumbs-up" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", FaceCropBox>;
-    /** 兼容别名 */
-    readonly adai: Record<"arms-crossed" | "point-screen" | "shrug" | "thinking" | "thumbs-up" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", FaceCropBox>;
+    readonly poses: Record<"thumbs-up" | "point-screen" | "arms-crossed" | "thinking" | "shrug" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", FaceCropBox>;
 };
-export declare const getFaceCrop: (character: MascotCharacterInput, pose: MascotPose) => FaceCropBox;
+export declare const getHostBadgeFaceCrop: (pose: AdaiPose) => FaceCropBox;
 /** 浅/深承载面自适应主强调色 */
 export declare const accentOn: (darkCarrier: boolean) => string;
 /** 浅/深承载面自适应主字色 */
@@ -313,12 +336,13 @@ export declare const BRAND_TOKENS: {
         readonly handle: "@阿呆不废话";
         readonly slogan: "复杂的事，一句说清";
         readonly motto: "一句废话都不多";
-        readonly siteDomain: "adai.dev";
+        readonly siteDomain: "knowledge.ymstar.cn";
         readonly siteLabel: "阿呆知识站 · 笔记 / Skill / 实战包免费领";
         readonly blogDomain: "ymstar.cn";
-        readonly mascotPrimary: "daimaoegg";
-        readonly mascotLegacy: "adai-legacy";
+        readonly primaryIp: "adai";
+        readonly partnerIp: "daimaoegg";
     };
+    readonly ipRoles: Record<BrandIpId, BrandIpRoleSpec>;
     readonly colors: {
         readonly light: {
             readonly canvas: "#F5F7F4";
@@ -548,12 +572,11 @@ export declare const BRAND_TOKENS: {
             readonly safeBottomY: 1640;
         };
     };
-    readonly poses: Record<"arms-crossed" | "point-screen" | "shrug" | "thinking" | "thumbs-up" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", MascotPoseMeta>;
-    readonly faceCrop: {
+    readonly adaiPoses: Record<"thumbs-up" | "point-screen" | "arms-crossed" | "thinking" | "shrug" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", AdaiPoseMeta>;
+    readonly daimaoeggPoses: Record<"thinking" | "shrug" | "heart" | "wave" | "shocked" | "happy" | "guide" | "proud" | "peek" | "sweat", DaimaoeggPoseMeta>;
+    readonly hostBadgeFaceCrop: {
+        readonly character: "adai";
         readonly sourceHeight: 1080;
-        readonly daimaoegg: Record<"arms-crossed" | "point-screen" | "shrug" | "thinking" | "thumbs-up" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", FaceCropBox>;
-        readonly "adai-legacy": Record<"arms-crossed" | "point-screen" | "shrug" | "thinking" | "thumbs-up" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", FaceCropBox>;
-        /** 兼容别名 */
-        readonly adai: Record<"arms-crossed" | "point-screen" | "shrug" | "thinking" | "thumbs-up" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", FaceCropBox>;
+        readonly poses: Record<"thumbs-up" | "point-screen" | "arms-crossed" | "thinking" | "shrug" | "hands-in-pockets" | "heart" | "wave" | "shocked" | "scratch-head", FaceCropBox>;
     };
 };

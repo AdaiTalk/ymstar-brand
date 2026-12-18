@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@ymstar/brand · 阿呆不废话 品牌资产与设计令牌总览</title>
+  <title>@ymstar/brand · 阿呆不废话 双 IP 品牌资产与设计令牌中枢</title>
   <link rel="icon" href="../assets/web/icons/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/web/icons/favicon-32x32.png" />
   <link rel="apple-touch-icon" href="../assets/web/icons/apple-touch-icon.png" />
@@ -50,11 +50,7 @@
       text-decoration: none;
       color: inherit;
     }
-    .brand-lockup img {
-      height: 36px;
-      width: auto;
-      display: block;
-    }
+    .brand-lockup img { height: 36px; width: auto; display: block; }
     .pkg-pill {
       font-family: var(--brand-font-mono);
       font-size: 12px;
@@ -101,24 +97,11 @@
       box-shadow: 0 2px 8px rgba(16, 26, 24, 0.05);
       transition: transform 160ms var(--brand-ease-primary), border-color 160ms ease;
     }
-    .theme-btn:hover {
-      border-color: var(--brand-accent);
-      transform: translateY(-1px);
-    }
-    .theme-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      display: inline-block;
-    }
+    .theme-btn:hover { border-color: var(--brand-accent); transform: translateY(-1px); }
+    .theme-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand-accent); display: inline-block; }
 
     /* Main Layout */
-    main {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 40px 24px 96px;
-    }
+    main { max-width: 1280px; margin: 0 auto; padding: 36px 24px 96px; }
 
     /* Hero */
     .hero {
@@ -127,12 +110,8 @@
       background: var(--brand-surface);
       border: 1px solid var(--brand-hairline);
       box-shadow: var(--brand-shadow-card);
-      padding: 40px 44px;
+      padding: 36px 42px;
       overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 32px;
-      align-items: center;
       margin-bottom: 52px;
     }
     .hero::before {
@@ -144,7 +123,14 @@
         radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--brand-accent) 14%, transparent), transparent 44%),
         radial-gradient(circle at 8% 96%, color-mix(in srgb, var(--brand-gold) 18%, transparent), transparent 42%);
     }
-    .hero-left { position: relative; z-index: 1; }
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 32px;
+      align-items: center;
+    }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -155,41 +141,33 @@
       background: var(--brand-accent-soft);
       padding: 5px 14px;
       border-radius: var(--brand-radius-pill);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero h1 {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-family: var(--brand-font-display);
       font-size: clamp(32px, 4vw, 48px);
       font-weight: 900;
       line-height: 1.14;
       letter-spacing: -0.025em;
     }
-    .gold-mark {
-      position: relative;
-      display: inline-block;
-      z-index: 1;
-    }
+    .gold-mark { position: relative; display: inline-block; z-index: 1; }
     .gold-mark::after {
       content: "";
       position: absolute;
-      left: -3px;
-      right: -3px;
-      bottom: 4px;
+      left: -3px; right: -3px; bottom: 4px;
       height: 14px;
       border-radius: 6px;
       background: var(--brand-gold);
       opacity: 0.72;
       z-index: -1;
     }
-    [data-brand-theme="dark"] .gold-mark::after {
-      opacity: 0.34;
-    }
+    [data-brand-theme="dark"] .gold-mark::after { opacity: 0.34; }
     .hero p {
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       color: var(--brand-ink-muted);
       font-size: 15px;
-      max-width: 600px;
+      max-width: 620px;
     }
     .stat-grid {
       display: grid;
@@ -200,54 +178,127 @@
       background: var(--brand-surface-subtle);
       border: 1px solid var(--brand-hairline);
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 13px 15px;
     }
     .stat-val {
       font-family: var(--brand-font-display);
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
       color: var(--brand-accent);
       line-height: 1.15;
     }
-    .stat-lbl {
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--brand-ink-muted);
+    .stat-lbl { margin-top: 4px; font-size: 12px; color: var(--brand-ink-muted); }
+
+    /* Dual-IP Hero Visual Stage (3D Adai main + Daimaoegg peeking partner) */
+    .hero-stage {
+      position: relative;
+      height: 320px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 46% 42%, #ffffff 0%, var(--brand-accent-soft) 100%);
+      border: 2px solid color-mix(in srgb, var(--brand-accent) 26%, transparent);
+      box-shadow: var(--brand-shadow-floating);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
     }
-    .hero-right {
+    [data-brand-theme="dark"] .hero-stage {
+      background: radial-gradient(circle at 46% 40%, #1d2e29 0%, #0f1916 100%);
+    }
+    .hero-adai {
+      position: relative;
+      z-index: 2;
+      height: 282px;
+      width: auto;
+      transform: translateX(-20px) translateY(4px);
+      filter: drop-shadow(-4px 12px 18px rgba(16, 26, 24, 0.18));
+    }
+    .hero-egg {
+      position: absolute;
+      right: 12px;
+      bottom: -8px;
+      z-index: 3;
+      height: 132px;
+      width: auto;
+      filter: drop-shadow(0 8px 14px rgba(16, 26, 24, 0.22));
+    }
+    .hero-stage-tag {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      z-index: 4;
+      font-family: var(--brand-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--brand-surface) 88%, transparent);
+      color: var(--brand-accent);
+      border: 1px solid var(--brand-hairline);
+    }
+
+    /* Dual-IP Role Matrix */
+    .role-matrix {
       position: relative;
       z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--brand-hairline);
+    }
+    .role-box {
+      background: var(--brand-surface-subtle);
+      border: 1px solid var(--brand-hairline);
+      border-radius: 18px;
+      padding: 16px 20px;
+    }
+    .role-box.is-primary {
+      border-color: color-mix(in srgb, var(--brand-accent) 36%, transparent);
+      background: color-mix(in srgb, var(--brand-accent-soft) 45%, var(--brand-surface));
+    }
+    .role-header {
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
     }
-    .hero-orb {
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, var(--brand-accent-soft) 100%);
-      border: 2px solid color-mix(in srgb, var(--brand-accent) 26%, transparent);
+    .role-title { font-size: 15px; font-weight: 800; }
+    .role-badge {
+      font-family: var(--brand-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-accent);
+      color: var(--brand-on-accent);
+    }
+    .role-badge.partner {
+      background: var(--brand-surface);
+      color: var(--brand-accent);
+      border: 1px solid color-mix(in srgb, var(--brand-accent) 32%, transparent);
+    }
+    .role-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      box-shadow: var(--brand-shadow-floating);
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    [data-brand-theme="dark"] .hero-orb {
-      background: radial-gradient(circle at 50% 40%, #1d2e29 0%, #0f1916 100%);
-    }
-    .hero-orb img {
-      height: 280px;
-      width: auto;
-      transform: translateY(-10px);
-      filter: drop-shadow(0 16px 24px rgba(16, 26, 24, 0.18));
+    .role-list li {
+      font-size: 12px;
+      color: var(--brand-ink-body);
+      background: var(--brand-surface);
+      border: 1px solid var(--brand-hairline);
+      padding: 4px 10px;
+      border-radius: 8px;
     }
 
     /* Sections */
-    section.block {
-      margin-bottom: 64px;
-      scroll-margin-top: 76px;
-    }
+    section.block { margin-bottom: 64px; scroll-margin-top: 76px; }
     .sec-head {
       display: flex;
       align-items: flex-end;
@@ -264,12 +315,12 @@
       font-size: 26px;
       font-weight: 900;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .sec-head p {
-      margin: 6px 0 0;
-      font-size: 14px;
-      color: var(--brand-ink-muted);
-    }
+    .sec-head p { margin: 6px 0 0; font-size: 14px; color: var(--brand-ink-muted); }
 
     /* Segmented Controls */
     .seg {
@@ -304,9 +355,8 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--brand-ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin: 22px 0 12px;
+      letter-spacing: 0.04em;
+      margin: 24px 0 12px;
     }
     .swatch-grid {
       display: grid;
@@ -324,7 +374,6 @@
     .swatch:hover { transform: translateY(-2px); }
     .swatch-chip {
       height: 76px;
-      position: relative;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -362,7 +411,7 @@
       background: var(--brand-accent-soft);
     }
 
-    /* Typography & Motion */
+    /* Typography */
     .type-card {
       background: var(--brand-surface);
       border: 1px solid var(--brand-hairline);
@@ -382,17 +431,8 @@
       border-radius: 16px;
       padding: 16px 18px;
     }
-    .font-role-sample {
-      font-size: 24px;
-      margin: 8px 0 6px;
-      line-height: 1.25;
-    }
-    .font-role code {
-      font-family: var(--brand-font-mono);
-      font-size: 11px;
-      color: var(--brand-ink-muted);
-      word-break: break-all;
-    }
+    .font-role-sample { font-size: 24px; margin: 8px 0 6px; line-height: 1.25; }
+    .font-role code { font-family: var(--brand-font-mono); font-size: 11px; color: var(--brand-ink-muted); word-break: break-all; }
     .scale-row {
       display: grid;
       grid-template-columns: 164px 168px 1fr;
@@ -402,24 +442,11 @@
       border-top: 1px solid var(--brand-hairline);
     }
     .scale-row:first-of-type { border-top: 0; }
-    .scale-tag {
-      font-family: var(--brand-font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brand-accent);
-    }
-    .scale-meta {
-      font-family: var(--brand-font-mono);
-      font-size: 12px;
-      color: var(--brand-ink-muted);
-    }
-    .scale-sample {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .scale-tag { font-family: var(--brand-font-mono); font-size: 12px; font-weight: 700; color: var(--brand-accent); }
+    .scale-meta { font-family: var(--brand-font-mono); font-size: 12px; color: var(--brand-ink-muted); }
+    .scale-sample { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Surface modes for transparent assets */
+    /* Surface modes */
     .stage-surface {
       border-radius: 16px;
       display: flex;
@@ -444,12 +471,8 @@
       border: 1px solid rgba(17, 26, 23, 0.08);
     }
 
-    /* Wordmarks */
-    .wordmark-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-    }
+    /* Cards & Grids */
+    .wordmark-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
     .asset-card {
       background: var(--brand-surface);
       border: 1px solid var(--brand-hairline);
@@ -460,12 +483,7 @@
       flex-direction: column;
       gap: 12px;
     }
-    .asset-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .asset-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .asset-title { font-size: 14px; font-weight: 700; }
     .asset-sub { font-size: 12px; color: var(--brand-ink-muted); margin-top: 2px; }
     .size-badge {
@@ -479,7 +497,6 @@
       flex-shrink: 0;
     }
 
-    /* Mascot Grids */
     .views-grid .asset-meta,
     .pose-grid .asset-meta {
       flex-direction: column;
@@ -488,27 +505,22 @@
     }
     .views-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
       margin-bottom: 28px;
     }
-    .views-grid .stage-surface { height: 260px; }
-    .views-grid img { max-height: 228px; max-width: 100%; object-fit: contain; }
+    .views-grid .stage-surface { height: 240px; }
+    .views-grid img { max-height: 212px; max-width: 100%; object-fit: contain; }
 
     .pose-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 16px;
     }
     .pose-grid .stage-surface { height: 220px; align-items: flex-end; padding-bottom: 0; }
     .pose-grid .stage-surface.is-full { align-items: center; padding: 12px; }
     .pose-grid img { max-height: 204px; max-width: 100%; object-fit: contain; }
-    .kw-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 4px;
-    }
+    .kw-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
     .kw-chip {
       font-size: 11px;
       padding: 2px 7px;
@@ -517,16 +529,16 @@
       color: var(--brand-ink-muted);
     }
 
-    /* Avatars & Face Crop Calibration */
+    /* Avatars & 3D Adai HostBadge Face Crop Calibration */
     .avatar-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .avatar-frame {
-      width: 164px;
-      height: 164px;
+      width: 152px;
+      height: 152px;
       margin: 8px auto;
       overflow: hidden;
       border: 4px solid var(--brand-ink);
@@ -534,7 +546,7 @@
       transition: border-radius 220ms var(--brand-ease-primary);
     }
     .avatar-frame.shape-circle { border-radius: 50%; }
-    .avatar-frame.shape-squircle { border-radius: 36px; }
+    .avatar-frame.shape-squircle { border-radius: 34px; }
     .avatar-frame.shape-square { border-radius: 12px; }
     .avatar-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -542,17 +554,18 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
+      margin-bottom: 28px;
     }
     .face-badge-item {
       text-align: center;
       background: var(--brand-surface);
       border: 1px solid var(--brand-hairline);
       border-radius: 16px;
-      padding: 12px 8px;
+      padding: 14px 10px;
     }
     .face-circle {
-      width: 84px;
-      height: 84px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       border: 4px solid var(--brand-ink);
       background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #E3F3F0 100%);
@@ -561,24 +574,29 @@
       margin: 0 auto 8px;
       box-shadow: 0 6px 14px rgba(17, 26, 23, 0.14);
     }
-    .face-circle img {
-      position: absolute;
-      width: auto;
-      max-width: none;
+    .face-circle img { position: absolute; width: auto; max-width: none; }
+    .face-badge-label { font-size: 13px; font-weight: 700; }
+    .face-badge-key { font-family: var(--brand-font-mono); font-size: 11px; color: var(--brand-ink-muted); margin-top: 2px; }
+
+    .notice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--brand-ink-body);
+      background: var(--brand-surface-subtle);
+      border: 1px solid var(--brand-hairline);
+      border-left: 3px solid var(--brand-accent);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 20px;
     }
-    .face-badge-label { font-size: 12px; font-weight: 700; }
-    .face-badge-key { font-family: var(--brand-font-mono); font-size: 10px; color: var(--brand-ink-muted); }
 
     /* Reference sheets */
-    .ref-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 18px;
-      margin-top: 24px;
-    }
+    .ref-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; margin-top: 24px; }
     .ref-grid img {
       width: 100%;
-      height: 300px;
+      height: 290px;
       object-fit: contain;
       border-radius: 12px;
       background: var(--brand-surface-subtle);
@@ -593,30 +611,10 @@
       margin-bottom: 24px;
       box-shadow: var(--brand-shadow-card);
     }
-    .bar-track {
-      height: 16px;
-      border-radius: 999px;
-      background: var(--brand-surface-subtle);
-      overflow: hidden;
-      margin: 12px 0 8px;
-      display: flex;
-    }
-    .bar-webp {
-      background: var(--brand-accent);
-      height: 100%;
-    }
-    .bar-saved {
-      background: color-mix(in srgb, var(--brand-gold) 55%, transparent);
-      height: 100%;
-      flex: 1;
-    }
-    .icon-showcase {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 20px;
-      align-items: start;
-      margin-bottom: 24px;
-    }
+    .bar-track { height: 16px; border-radius: 999px; background: var(--brand-surface-subtle); overflow: hidden; margin: 12px 0 8px; display: flex; }
+    .bar-webp { background: var(--brand-accent); height: 100%; }
+    .bar-saved { background: color-mix(in srgb, var(--brand-gold) 55%, transparent); height: 100%; flex: 1; }
+    .icon-showcase { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 20px; align-items: start; margin-bottom: 24px; }
     .browser-tab-mock {
       background: var(--brand-surface-subtle);
       border: 1px solid var(--brand-hairline);
@@ -646,12 +644,7 @@
       border-radius: 16px;
     }
     .icon-item { text-align: center; }
-    .icon-item img {
-      display: block;
-      margin: 0 auto 6px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(16, 26, 24, 0.12);
-    }
+    .icon-item img { display: block; margin: 0 auto 6px; border-radius: 10px; box-shadow: 0 4px 12px rgba(16, 26, 24, 0.12); }
     .icon-item .ios-icon { border-radius: 22%; }
     .icon-item span { font-family: var(--brand-font-mono); font-size: 11px; color: var(--brand-ink-muted); }
 
@@ -663,56 +656,19 @@
       background: var(--brand-surface);
     }
     .og-frame img { width: 100%; display: block; }
-    .og-caption {
-      padding: 12px 16px;
-      border-top: 1px solid var(--brand-hairline);
-      font-size: 13px;
-    }
+    .og-caption { padding: 12px 16px; border-top: 1px solid var(--brand-hairline); font-size: 13px; }
     .og-caption strong { display: block; margin-bottom: 2px; }
     .og-caption span { font-size: 12px; color: var(--brand-ink-muted); font-family: var(--brand-font-mono); }
 
     /* Table */
-    .table-wrap {
-      background: var(--brand-surface);
-      border: 1px solid var(--brand-hairline);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-    details.manifest-details summary {
-      cursor: pointer;
-      padding: 14px 20px;
-      font-weight: 700;
-      font-size: 14px;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .table-wrap { background: var(--brand-surface); border: 1px solid var(--brand-hairline); border-radius: 18px; overflow: hidden; }
+    details.manifest-details summary { cursor: pointer; padding: 14px 20px; font-weight: 700; font-size: 14px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     details.manifest-details summary::-webkit-details-marker { display: none; }
-    table.cmp-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    table.cmp-table th, table.cmp-table td {
-      padding: 9px 14px;
-      text-align: left;
-      border-top: 1px solid var(--brand-hairline);
-    }
-    table.cmp-table th {
-      background: var(--brand-surface-subtle);
-      font-weight: 700;
-      color: var(--brand-ink-muted);
-    }
+    table.cmp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.cmp-table th, table.cmp-table td { padding: 9px 14px; text-align: left; border-top: 1px solid var(--brand-hairline); }
+    table.cmp-table th { background: var(--brand-surface-subtle); font-weight: 700; color: var(--brand-ink-muted); }
     table.cmp-table td.mono { font-family: var(--brand-font-mono); }
-    .save-pill {
-      font-family: var(--brand-font-mono);
-      font-weight: 700;
-      color: var(--brand-accent);
-      background: var(--brand-accent-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
+    .save-pill { font-family: var(--brand-font-mono); font-weight: 700; color: var(--brand-accent); background: var(--brand-accent-soft); padding: 2px 7px; border-radius: 6px; }
 
     /* Toast */
     .toast {
@@ -745,11 +701,14 @@
       color: var(--brand-ink-muted);
     }
 
+    @media (max-width: 1080px) {
+      .pose-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; padding: 28px 24px; }
+      .hero { padding: 24px 20px; }
+      .hero-top, .role-matrix, .ref-grid, .icon-showcase { grid-template-columns: 1fr; }
       .stat-grid { grid-template-columns: repeat(2, 1fr); }
-      .ref-grid, .icon-showcase { grid-template-columns: 1fr; }
-      .face-crop-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pose-grid, .face-crop-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .scale-row { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
@@ -765,9 +724,8 @@
         <a href="#colors">色板</a>
         <a href="#typography">字阶</a>
         <a href="#wordmarks">字标</a>
-        <a href="#daimaoegg">呆毛蛋</a>
-        <a href="#avatars">头像与圆标</a>
-        <a href="#legacy">旧版阿呆</a>
+        <a href="#adai">主 IP · 3D 阿呆</a>
+        <a href="#daimaoegg">搭档 IP · 呆毛蛋</a>
         <a href="#web">Web 与 OG</a>
       </nav>
       <button class="theme-btn" id="theme-toggle" type="button">
@@ -778,19 +736,49 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero: Dual-IP Showcase (3D Adai Main + Daimaoegg Peeking Partner) -->
     <section class="hero">
-      <div class="hero-left">
-        <div class="eyebrow">纸与青玉 × 点睛金 · 零框架依赖品牌中枢</div>
-        <h1>复杂的事，<span class="gold-mark">一句说清</span></h1>
-        <p>
-          统一托管「阿呆不废话」新版<strong>呆毛蛋</strong>全套、旧版 <strong>3D 人形阿呆</strong>归档、手写干笔刷字标、双轨色板与字阶令牌，以及 WebP 轻量镜像、多尺寸 Favicon 与 Open Graph 分享卡。
-        </p>
-        <div class="stat-grid" id="hero-stats"></div>
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">纸与青玉 × 点睛金 · 双 IP 协同品牌中枢</div>
+          <h1>复杂的事，<span class="gold-mark">一句说清</span></h1>
+          <p>
+            以 <strong>3D 阿呆</strong>为主 IP（封面主角、固定片尾、左下角主讲圆标与全平台主头像），携手<strong>呆毛蛋</strong>纯圆手搭档（视频正片情绪反应、边角探头观察与侧身引导彩蛋），统一驱动 Remotion、知识站（<code>knowledge.ymstar.cn</code>）与个人博客。
+          </p>
+          <div class="stat-grid" id="hero-stats"></div>
+        </div>
+        <div class="hero-stage">
+          <span class="hero-stage-tag">DUAL IP · 3D 阿呆 × 呆毛蛋</span>
+          <img class="hero-adai" src="../assets/mascots/adai/poses/thumbs-up-bust.png" alt="主 IP 3D 阿呆" />
+          <img class="hero-egg" src="../assets/mascots/daimaoegg/poses/peek-bust.png" alt="搭档 IP 呆毛蛋探头" />
+        </div>
       </div>
-      <div class="hero-right">
-        <div class="hero-orb">
-          <img src="../assets/mascots/daimaoegg/daimaoegg-3d-34.png" alt="呆毛蛋 3/4 主视图" />
+
+      <!-- Dual-IP Division Matrix -->
+      <div class="role-matrix">
+        <div class="role-box is-primary">
+          <div class="role-header">
+            <span class="role-title">主 IP · 3D 阿呆（adai）</span>
+            <span class="role-badge">PRIMARY IP</span>
+          </div>
+          <ul class="role-list">
+            <li>视频封面主角（3:4 / 4:3）</li>
+            <li>固定片尾与品牌主视觉</li>
+            <li>左下角主讲圆标（10 套 FACE_CROP）</li>
+            <li>全平台主头像 / Favicon / OG 主角</li>
+          </ul>
+        </div>
+        <div class="role-box">
+          <div class="role-header">
+            <span class="role-title">搭档 IP · 呆毛蛋（daimaoegg）</span>
+            <span class="role-badge partner">PARTNER IP · 纯圆手无手指</span>
+          </div>
+          <ul class="role-list">
+            <li>视频正片穿插情绪反应（10 套专属 Pose）</li>
+            <li>窗口边角探头观察（peek）</li>
+            <li>侧身圆手引导（guide）与互动彩蛋</li>
+            <li>辅助方形头像（不设主讲圆标）</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -811,7 +799,7 @@
       <div class="swatch-grid" id="swatches-semantic"></div>
     </section>
 
-    <!-- 2. Typography & Scale -->
+    <!-- 2. Typography -->
     <section class="block" id="typography">
       <div class="sec-head">
         <div>
@@ -838,7 +826,7 @@
           </div>
           <div class="font-role">
             <div class="scale-tag">Mono · 代码与数据</div>
-            <div class="font-role-sample" style="font-family: var(--brand-font-mono); font-weight: 600;">adai.dev · 92.7%</div>
+            <div class="font-role-sample" style="font-family: var(--brand-font-mono); font-weight: 600;">knowledge.ymstar.cn</div>
             <code>--brand-font-mono</code>
           </div>
         </div>
@@ -863,12 +851,52 @@
       <div class="wordmark-grid" id="wordmark-grid"></div>
     </section>
 
-    <!-- 4. Daimaoegg -->
+    <!-- 4. Primary IP: 3D Adai -->
+    <section class="block" id="adai">
+      <div class="sec-head">
+        <div>
+          <h2>主 IP · 3D 阿呆 <span class="role-badge">PRIMARY IP</span></h2>
+          <p>负责视频封面、固定片尾、左下角主讲圆标（AdaiHostBadge）、品牌主视觉与全平台主头像。</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <div class="seg" data-surface-group="adai">
+            <button type="button" class="active" data-surface="stage-light">宣纸浅底</button>
+            <button type="button" data-surface="stage-dark">深海墨青</button>
+            <button type="button" data-surface="stage-checker">透明格</button>
+          </div>
+          <div class="seg" id="adai-pose-mode">
+            <button type="button" class="active" data-mode="full">全身 Full (1080px)</button>
+            <button type="button" data-mode="bust">半身 Bust (540px)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-title">官方主头像（512×512 · 支持圆形 / 圆角 / 方形切换）</div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+        <div class="seg" id="adai-avatar-shape">
+          <button type="button" class="active" data-shape="shape-circle">圆形裁切</button>
+          <button type="button" data-shape="shape-squircle">圆角图标</button>
+          <button type="button" data-shape="shape-square">原图方形</button>
+        </div>
+      </div>
+      <div class="avatar-grid" id="adai-avatars"></div>
+
+      <div class="track-title">ADAI_FACE_CROP · 3D 阿呆 10 套主讲圆标实机校准（唯一配置主讲圆标的角色）</div>
+      <div class="face-crop-row" id="adai-face-crop-grid"></div>
+
+      <div class="track-title">三视图参考素材（AI 图生视频一致性参考，正片一律使用下方 Pose）</div>
+      <div class="views-grid" id="adai-views"></div>
+
+      <div class="track-title">10 套封面 / 片尾 / 主讲情绪 Pose（附封面自动匹配关键词）</div>
+      <div class="pose-grid" id="adai-poses"></div>
+    </section>
+
+    <!-- 5. Partner IP: Daimaoegg -->
     <section class="block" id="daimaoegg">
       <div class="sec-head">
         <div>
-          <h2>新版「呆毛蛋」全套 IP 资产</h2>
-          <p>4 张 H=1080 透明底四视图 + 10 套全身 / 方案 A 贴底半身 Pose + 影棚主图与设计三视图。</p>
+          <h2>搭档 IP · 呆毛蛋 <span class="role-badge partner">PARTNER IP · 纯圆手无手指</span></h2>
+          <p>穿插出现在视频正片中，承担情绪反应、探头观察（peek）、侧身引导（guide）与互动彩蛋。</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <div class="seg" data-surface-group="daimaoegg">
@@ -878,18 +906,23 @@
           </div>
           <div class="seg" id="daimaoegg-pose-mode">
             <button type="button" class="active" data-mode="full">全身 Full (1080px)</button>
-            <button type="button" data-mode="bust">半身 Bust (540px)</button>
+            <button type="button" data-mode="bust">方案 A 贴底半身 (540px)</button>
           </div>
         </div>
       </div>
 
-      <div class="track-title">四视图（透明底 RGBA · 统一高 1080px，切深底可查镜片透光）</div>
-      <div class="views-grid" id="daimaoegg-views"></div>
+      <div class="notice-pill">
+        <span>定位说明：呆毛蛋作为正片穿插搭档，<strong>不配置左下角主讲圆标（HostBadge）</strong>；全部 10 套 Pose 统一采用无手指薄荷绿纯圆手形态，并针对视频穿插场景独立命名。</span>
+      </div>
 
-      <div class="track-title">10 套情绪与动作 Pose（附封面自动触发关键词）</div>
+      <div class="track-title">10 套纯圆手无手指专属视频穿插 Pose（手势完整无截断）</div>
       <div class="pose-grid" id="daimaoegg-poses"></div>
 
-      <div class="track-title">影棚正面主图 &amp; 原始三视图设计设定稿</div>
+      <div class="track-title">透明底四视图（H=1080 RGBA · 切深海墨青底可查镜片透光）</div>
+      <div class="views-grid" id="daimaoegg-views"></div>
+
+      <div class="track-title">辅助方形头像（1024×1024）与影棚 / 设计设定稿</div>
+      <div class="avatar-grid" id="daimaoegg-avatars"></div>
       <div class="ref-grid">
         <div class="asset-card">
           <img src="../assets/mascots/daimaoegg/daimaoegg-studio-front.png" alt="呆毛蛋影棚正面主图" />
@@ -914,54 +947,12 @@
       </div>
     </section>
 
-    <!-- 5. Avatars & Face Crop -->
-    <section class="block" id="avatars">
-      <div class="sec-head">
-        <div>
-          <h2>官方方形头像 &amp; FACE_CROP 圆标实机校准</h2>
-          <p>3 版 1024×1024 官方头像支持圆形 / 圆角 / 方形预览，下方用精确 FACE_CROP 坐标渲染全部 10 套主讲圆标。</p>
-        </div>
-        <div class="seg" id="avatar-shape-toggle">
-          <button type="button" class="active" data-shape="shape-circle">圆形裁切</button>
-          <button type="button" data-shape="shape-squircle">圆角图标</button>
-          <button type="button" data-shape="shape-square">原图方形</button>
-        </div>
-      </div>
-      <div class="avatar-grid" id="daimaoegg-avatars"></div>
-      <div class="track-title">DAIMAOEGG_FACE_CROP · 10 套主讲圆标零跳动校准（H=1080 全身图实时裁切）</div>
-      <div class="face-crop-row" id="face-crop-grid"></div>
-    </section>
-
-    <!-- 6. Legacy 3D Adai -->
-    <section class="block" id="legacy">
-      <div class="sec-head">
-        <div>
-          <h2>旧版 3D 人形阿呆归档（Legacy Archive）</h2>
-          <p>完整保留三视图、深海/薄荷官方头像及 10 套全身/半身 Pose，确保既有 Remotion 作品零破坏兼容。</p>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <div class="seg" data-surface-group="legacy">
-            <button type="button" class="active" data-surface="stage-light">宣纸浅底</button>
-            <button type="button" data-surface="stage-dark">深海墨青</button>
-            <button type="button" data-surface="stage-checker">透明格</button>
-          </div>
-          <div class="seg" id="legacy-pose-mode">
-            <button type="button" class="active" data-mode="full">全身 Full</button>
-            <button type="button" data-mode="bust">半身 Bust</button>
-          </div>
-        </div>
-      </div>
-      <div class="views-grid" id="legacy-views-avatars"></div>
-      <div class="track-title">旧版 10 套情绪 Pose</div>
-      <div class="pose-grid" id="legacy-poses"></div>
-    </section>
-
-    <!-- 7. Web Icons, OG Card & PNG vs WebP Comparison -->
+    <!-- 6. Web Icons, Dual-IP OG Card & WebP Comparison -->
     <section class="block" id="web">
       <div class="sec-head">
         <div>
-          <h2>站点图标、OG 分享卡 &amp; PNG vs WebP 体积对比</h2>
-          <p>面向个人站（Astro）与知识站（Next.js）的轻量化交付物，全部由 <code>scripts/build-web-assets.py</code> 确定性生成。</p>
+          <h2>站点图标、双 IP 品牌 OG 卡 &amp; PNG vs WebP 体积对比</h2>
+          <p>Favicon 与应用图标基于主 IP <strong>3D 阿呆薄荷主头像</strong>生成，OG 分享卡采用 3D 阿呆主视觉 + 呆毛蛋角落探头组合。</p>
         </div>
       </div>
 
@@ -969,12 +960,12 @@
 
       <div class="icon-showcase">
         <div class="asset-card">
-          <div class="asset-title">Favicon 与多尺寸应用图标</div>
-          <div class="asset-sub">基于 daimaoegg-avatar-mint.png 生成（16/32/48 ICO + 16/32/180/192/512 PNG）</div>
+          <div class="asset-title">Favicon 与多尺寸应用图标（主 IP 3D 阿呆）</div>
+          <div class="asset-sub">基于 mascots/adai/adai-3d-avatar-mint.png 生成（16/32/48 ICO + 16/32/180/192/512 PNG）</div>
           <div class="browser-tab-mock">
             <div class="browser-tab">
               <img src="../assets/web/icons/favicon-16x16.png" width="16" height="16" alt="favicon" />
-              <span>阿呆不废话 · adai.dev</span>
+              <span>阿呆不废话 · knowledge.ymstar.cn</span>
             </div>
           </div>
           <div class="icons-strip">
@@ -1006,10 +997,10 @@
         </div>
 
         <div class="og-frame">
-          <img src="../assets/web/icons/og-daimaoegg-card.png" alt="阿呆不废话 Open Graph 分享卡" />
+          <img src="../assets/web/icons/og-brand-card.png" alt="阿呆不废话双 IP Open Graph 分享卡" />
           <div class="og-caption">
             <strong>阿呆不废话 · 复杂的事，一句说清</strong>
-            <span>assets/web/icons/og-daimaoegg-card.png · 1200×630 PNG · Open Graph / Twitter Card</span>
+            <span>assets/web/icons/og-brand-card.png · 1200×630 PNG · knowledge.ymstar.cn</span>
           </div>
         </div>
       </div>
@@ -1039,8 +1030,8 @@
     </section>
 
     <footer>
-      <div><strong>@ymstar/brand</strong> · 阿呆不废话 跨项目品牌资产与设计令牌包</div>
-      <div>零框架依赖 · 本地离线可直开 · Blender 3D 源工程仅本机归档不入库</div>
+      <div><strong>@ymstar/brand</strong> · 阿呆不废话（主 IP 3D 阿呆 × 搭档 IP 呆毛蛋）</div>
+      <div>零框架依赖 · 本地离线可直开 · Blender 3D 源工程仅本机保存不入库</div>
     </footer>
   </main>
 
@@ -1077,7 +1068,7 @@
       showToast("已复制 " + val);
     }
 
-    // Theme switch
+    // Theme toggle
     const html = document.documentElement;
     const themeBtn = document.getElementById("theme-toggle");
     const themeLabel = document.getElementById("theme-label");
@@ -1091,7 +1082,7 @@
         : "../assets/wordmarks/adai-corner-light.png";
     });
 
-    // Color swatches data
+    // Color swatches
     const LIGHT_SWATCHES = [
       { name: "宣纸暖白", role: "浅色主画布", hex: "#F5F7F4", css: "--brand-canvas" },
       { name: "纯白卡片", role: "浮起内容承载面", hex: "#FFFFFF", css: "--brand-surface" },
@@ -1120,8 +1111,7 @@
     ];
 
     function renderSwatches(containerId, list) {
-      const root = document.getElementById(containerId);
-      root.innerHTML = list.map((s) => `
+      document.getElementById(containerId).innerHTML = list.map((s) => `
         <div class="swatch">
           <div class="swatch-chip" style="background:${s.hex};">
             <span>${s.hex}</span>
@@ -1148,7 +1138,7 @@
 
     // Type scale
     const SCALE = [
-      { key: "display", px: "64px / 4rem", lh: "1.08", w: 900, f: "var(--brand-font-display)", text: "阿呆不废话 · 呆毛蛋" },
+      { key: "display", px: "64px / 4rem", lh: "1.08", w: 900, f: "var(--brand-font-display)", text: "阿呆不废话 · 双 IP 协同" },
       { key: "4xl", px: "48px / 3rem", lh: "1.12", w: 900, f: "var(--brand-font-display)", text: "复杂的事，一句说清" },
       { key: "3xl", px: "36px / 2.25rem", lh: "1.20", w: 900, f: "var(--brand-font-display)", text: "AI 实战工作流与视觉设计令牌" },
       { key: "2xl", px: "28px / 1.75rem", lh: "1.28", w: 700, f: "var(--brand-font-sans)", text: "纸与青玉 × 点睛金 · 双轨配色系统" },
@@ -1166,18 +1156,32 @@
       </div>
     `).join("");
 
-    // Pose & Face Crop metadata
-    const POSES = [
-      { key: "thumbs-up", zh: "竖大拇指", summary: "认可点赞 / 默认主讲", kws: ["实测", "好评", "神榜", "推荐"], crop: { cx: 433, top: 0, size: 840 } },
-      { key: "point-screen", zh: "指屏幕", summary: "3/4 朝右引导（封面自动翻转）", kws: ["教程", "实操", "工作流", "搭建"], crop: { cx: 448, top: -15, size: 840 } },
-      { key: "arms-crossed", zh: "抱臂", summary: "自信落定 / 封面默认兜底", kws: ["团队", "做成了", "上线了"], crop: { cx: 387, top: -20, size: 840 } },
-      { key: "thinking", zh: "托腮", summary: "悬念提问 / 深度解读", kws: ["为什么", "揭秘", "真相", "深度"], crop: { cx: 406, top: 12, size: 840 } },
-      { key: "shrug", zh: "摊手", summary: "吐槽无奈 / 避坑对比", kws: ["智商税", "吐槽", "劝退", "别再"], crop: { cx: 531, top: 12, size: 840 } },
-      { key: "hands-in-pockets", zh: "从容微笑", summary: "轻松破冰 / 日常类比", kws: ["日常", "轻松", "简单", "类比"], crop: { cx: 414, top: -11, size: 840 } },
-      { key: "heart", zh: "捧心", summary: "福利免费领 / 暖心收尾", kws: ["免费", "福利", "领取", "感谢"], crop: { cx: 396, top: -2, size: 840 } },
-      { key: "wave", zh: "招手", summary: "开场问候 / 5.5s 知识站中插", kws: ["大家好", "欢迎", "入门", "第一期"], crop: { cx: 442, top: 4, size: 840 } },
-      { key: "shocked", zh: "震惊", summary: "突发热点 / 反直觉数据", kws: ["震惊", "暴涨", "离谱", "封神"], crop: { cx: 486, top: -1, size: 840 } },
-      { key: "scratch-head", zh: "挠头", summary: "踩坑报错 / 自嘲翻车", kws: ["踩坑", "报错", "翻车", "新手"], crop: { cx: 433, top: 0, size: 840 } },
+    // Primary IP: 3D Adai 10 Poses + Exact HostBadge FACE_CROP (verified from HostBadge.tsx)
+    const ADAI_POSES = [
+      { key: "thumbs-up", zh: "竖大拇指", summary: "认可点赞 / 默认主讲", kws: ["实测", "好评", "神榜", "推荐"], crop: { cx: 202, top: 43, size: 235 } },
+      { key: "point-screen", zh: "指屏幕", summary: "朝右引导（封面自动翻转）", kws: ["教程", "实操", "工作流", "搭建"], crop: { cx: 128, top: 49, size: 235 } },
+      { key: "arms-crossed", zh: "抱臂", summary: "自信落定 / 封面默认兜底", kws: ["团队", "做成了", "上线了"], crop: { cx: 147, top: 42, size: 235 } },
+      { key: "thinking", zh: "托腮", summary: "悬念提问 / 深度解读", kws: ["为什么", "揭秘", "真相", "深度"], crop: { cx: 175, top: 42, size: 235 } },
+      { key: "shrug", zh: "摊手", summary: "吐槽无奈 / 避坑对比", kws: ["智商税", "吐槽", "劝退", "别再"], crop: { cx: 251, top: 45, size: 235 } },
+      { key: "hands-in-pockets", zh: "插兜微笑", summary: "轻松破冰 / 日常类比", kws: ["日常", "轻松", "简单", "类比"], crop: { cx: 155, top: 48, size: 235 } },
+      { key: "heart", zh: "比心", summary: "福利免费领 / 暖心片尾", kws: ["免费", "福利", "领取", "感谢"], crop: { cx: 193, top: 47, size: 235 } },
+      { key: "wave", zh: "招手", summary: "开场问候 / 知识站中插", kws: ["大家好", "欢迎", "入门", "第一期"], crop: { cx: 198, top: 47, size: 235 } },
+      { key: "shocked", zh: "震惊", summary: "突发热点 / 反直觉数据", kws: ["震惊", "暴涨", "离谱", "封神"], crop: { cx: 228, top: 47, size: 235 } },
+      { key: "scratch-head", zh: "挠头", summary: "踩坑报错 / 自嘲翻车", kws: ["踩坑", "报错", "翻车", "新手"], crop: { cx: 208, top: 48, size: 235 } },
+    ];
+
+    // Partner IP: Daimaoegg 10 pure round-hand video interlude poses (no host badge!)
+    const DAIMAOEGG_POSES = [
+      { key: "happy", zh: "开心欢呼", gesture: "双圆手高举", tags: ["结果跑通", "效率翻倍"] },
+      { key: "guide", zh: "侧身引导", gesture: "朝右圆手引导", tags: ["代码指路", "右侧可翻转"] },
+      { key: "proud", zh: "抱胸自信", gesture: "双圆手抱胸", tags: ["金句落定", "方案胜出"] },
+      { key: "thinking", zh: "托腮思索", gesture: "圆手托腮 · 问号呆毛", tags: ["悬念反问", "逻辑拆解"] },
+      { key: "shrug", zh: "摊手无奈", gesture: "双圆手摊开 · 耷拉呆毛", tags: ["吐槽老法", "智商税对比"] },
+      { key: "peek", zh: "探头观察", gesture: "双圆手扒边 · 暗中观察", tags: ["边缘探头", "互动彩蛋"] },
+      { key: "heart", zh: "暖心捧心", gesture: "双圆手捧小红心", tags: ["免费分享", "开源平替"] },
+      { key: "wave", zh: "招手问候", gesture: "高举圆手挥手", tags: ["开场露脸", "章节过渡"] },
+      { key: "shocked", zh: "抱头震惊", gesture: "双圆手抱头 · 闪电呆毛", tags: ["反直觉数据", "突发热点"] },
+      { key: "sweat", zh: "挠头汗颜", gesture: "圆手挠头 · 蓝汗珠", tags: ["踩坑报错", "自嘲避坑"] },
     ];
 
     async function loadManifest() {
@@ -1201,15 +1205,13 @@
       const byPath = manifest.byPath || {};
       const sum = manifest.summary || {};
 
-      // Hero stats
       document.getElementById("hero-stats").innerHTML = `
         <div class="stat-card"><div class="stat-val">${sum.totalAssets || 121}</div><div class="stat-lbl">全量校验资产</div></div>
-        <div class="stat-card"><div class="stat-val">${sum.sourceAssets || 57}</div><div class="stat-lbl">高保真原图 + 57 WebP</div></div>
+        <div class="stat-card"><div class="stat-val">10 + 10</div><div class="stat-lbl">双 IP 专属情绪 Pose</div></div>
         <div class="stat-card"><div class="stat-val">-${sum.webpSavingsPercent || 0}%</div><div class="stat-lbl">WebP 平均体积压缩</div></div>
         <div class="stat-card"><div class="stat-val">${sum.webIcons || 7}</div><div class="stat-lbl">Favicon / PWA / OG 卡</div></div>
       `;
 
-      // Update static path badges
       document.querySelectorAll("[data-path-size]").forEach((el) => {
         el.textContent = sizePairLabel(byPath, el.getAttribute("data-path-size"));
       });
@@ -1235,12 +1237,124 @@
         </div>
       `).join("");
 
-      // Daimaoegg 4 views
+      // Primary IP: 3D Adai avatars
+      const ADAI_AVATARS = [
+        { title: "3D 阿呆 · 薄荷影棚主头像（主推）", sub: "512×512 · 全平台主头像、站点 Favicon & PWA 图标源图", path: "mascots/adai/adai-3d-avatar-mint.png" },
+        { title: "3D 阿呆 · 深海光晕主头像", sub: "512×512 · 深色模式、榜单栏目与暗底场景专用", path: "mascots/adai/adai-3d-avatar.png" },
+      ];
+      document.getElementById("adai-avatars").innerHTML = ADAI_AVATARS.map((a) => `
+        <div class="asset-card" style="text-align:center;">
+          <div class="avatar-frame shape-circle" data-adai-avatar-frame>
+            <img src="../assets/${a.path}" alt="${a.title}" />
+          </div>
+          <div class="asset-title">${a.title}</div>
+          <div class="asset-sub">${a.sub}</div>
+          <div><span class="size-badge">${sizePairLabel(byPath, a.path)}</span></div>
+        </div>
+      `).join("");
+
+      // Primary IP: 3D Adai HostBadge 10 FACE_CROP calibration (exact HostBadge.tsx formula!)
+      const badgeSize = 88;
+      const border = 4;
+      const inner = badgeSize - border * 2;
+      document.getElementById("adai-face-crop-grid").innerHTML = ADAI_POSES.map((p) => {
+        const k = inner / p.crop.size;
+        const x0 = p.crop.cx - p.crop.size / 2;
+        const y0 = p.crop.top - 8;
+        const left = (-x0 * k).toFixed(2);
+        const top = (-y0 * k).toFixed(2);
+        const h = (1080 * k).toFixed(2);
+        return `
+          <div class="face-badge-item">
+            <div class="face-circle">
+              <img src="../assets/mascots/adai/poses/${p.key}.png" alt="3D 阿呆 ${p.zh}"
+                   style="left:${left}px;top:${top}px;height:${h}px;" />
+            </div>
+            <div class="face-badge-label">${p.zh}</div>
+            <div class="face-badge-key">cx:${p.crop.cx} top:${p.crop.top}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Primary IP: 3D Adai 3 views
+      const ADAI_VIEWS = [
+        { label: "正面参考 Front", path: "mascots/adai/adai-3d-front.png" },
+        { label: "侧面参考 Side", path: "mascots/adai/adai-3d-side.png" },
+        { label: "背面参考 Back", path: "mascots/adai/adai-3d-back.png" },
+      ];
+      document.getElementById("adai-views").innerHTML = ADAI_VIEWS.map((v) => `
+        <div class="asset-card">
+          <div class="stage-surface stage-light" data-group-stage="adai">
+            <img src="../assets/${v.path}" alt="${v.label}" />
+          </div>
+          <div class="asset-meta">
+            <div>
+              <div class="asset-title">${v.label}</div>
+              <div class="asset-sub">${v.path.split("/").pop()}</div>
+            </div>
+            <span class="size-badge">${sizePairLabel(byPath, v.path)}</span>
+          </div>
+        </div>
+      `).join("");
+
+      // Primary IP: 3D Adai 10 poses
+      let adaiSurface = "stage-light";
+      let adaiMode = "full";
+      function renderAdaiPoses() {
+        document.getElementById("adai-poses").innerHTML = ADAI_POSES.map((p) => {
+          const file = adaiMode === "bust" ? `${p.key}-bust.png` : `${p.key}.png`;
+          const rel = `mascots/adai/poses/${file}`;
+          return `
+            <div class="asset-card">
+              <div class="stage-surface ${adaiSurface} ${adaiMode === 'full' ? 'is-full' : ''}" data-group-stage="adai">
+                <img src="../assets/${rel}" alt="3D 阿呆 ${p.zh}" />
+              </div>
+              <div class="asset-meta">
+                <div>
+                  <div class="asset-title">${p.zh} <span style="font-weight:500;color:var(--brand-ink-muted);font-size:11px;">${p.key}</span></div>
+                  <div class="asset-sub">${p.summary}</div>
+                </div>
+                <span class="size-badge">${sizePairLabel(byPath, rel)}</span>
+              </div>
+              <div class="kw-list">${p.kws.map((k) => `<span class="kw-chip">${k}</span>`).join("")}</div>
+            </div>
+          `;
+        }).join("");
+      }
+      renderAdaiPoses();
+
+      // Partner IP: Daimaoegg 10 pure round-hand poses
+      let eggSurface = "stage-light";
+      let eggMode = "full";
+      function renderEggPoses() {
+        document.getElementById("daimaoegg-poses").innerHTML = DAIMAOEGG_POSES.map((p) => {
+          const file = eggMode === "bust" ? `${p.key}-bust.png` : `${p.key}.png`;
+          const rel = `mascots/daimaoegg/poses/${file}`;
+          return `
+            <div class="asset-card">
+              <div class="stage-surface ${eggSurface} ${eggMode === 'full' ? 'is-full' : ''}" data-group-stage="daimaoegg">
+                <img src="../assets/${rel}" alt="呆毛蛋 ${p.zh}" />
+              </div>
+              <div class="asset-meta">
+                <div>
+                  <div class="asset-title">${p.zh} <span style="font-weight:500;color:var(--brand-ink-muted);font-size:11px;">${p.key}</span></div>
+                  <div class="asset-sub">${p.gesture}</div>
+                </div>
+                <span class="size-badge">${sizePairLabel(byPath, rel)}</span>
+              </div>
+              <div class="kw-list">${p.tags.map((t) => `<span class="kw-chip">${t}</span>`).join("")}</div>
+            </div>
+          `;
+        }).join("");
+      }
+      renderEggPoses();
+
+      // Partner IP: Daimaoegg 4 views
       const EGG_VIEWS = [
-        { key: "front", label: "正面 Front (0°)", path: "mascots/daimaoegg/daimaoegg-3d-front.png" },
-        { key: "three-quarter", label: "3/4 侧面 (36°)", path: "mascots/daimaoegg/daimaoegg-3d-34.png" },
-        { key: "side", label: "纯侧面 Side (90°)", path: "mascots/daimaoegg/daimaoegg-3d-side.png" },
-        { key: "back", label: "背面 Back (180°)", path: "mascots/daimaoegg/daimaoegg-3d-back.png" },
+        { label: "正面 Front (0°)", path: "mascots/daimaoegg/daimaoegg-3d-front.png" },
+        { label: "3/4 侧面 (36°)", path: "mascots/daimaoegg/daimaoegg-3d-34.png" },
+        { label: "纯侧面 Side (90°)", path: "mascots/daimaoegg/daimaoegg-3d-side.png" },
+        { label: "背面 Back (180°)", path: "mascots/daimaoegg/daimaoegg-3d-back.png" },
       ];
       document.getElementById("daimaoegg-views").innerHTML = EGG_VIEWS.map((v) => `
         <div class="asset-card">
@@ -1257,41 +1371,15 @@
         </div>
       `).join("");
 
-      // Daimaoegg 10 poses
-      let eggSurface = "stage-light";
-      let eggMode = "full";
-      function renderEggPoses() {
-        document.getElementById("daimaoegg-poses").innerHTML = POSES.map((p) => {
-          const file = eggMode === "bust" ? `${p.key}-bust.png` : `${p.key}.png`;
-          const rel = `mascots/daimaoegg/poses/${file}`;
-          return `
-            <div class="asset-card">
-              <div class="stage-surface ${eggSurface} ${eggMode === 'full' ? 'is-full' : ''}" data-group-stage="daimaoegg">
-                <img src="../assets/${rel}" alt="${p.zh}" />
-              </div>
-              <div class="asset-meta">
-                <div>
-                  <div class="asset-title">${p.zh} <span style="font-weight:500;color:var(--brand-ink-muted);font-size:12px;">${p.key}</span></div>
-                  <div class="asset-sub">${p.summary}</div>
-                </div>
-                <span class="size-badge">${sizePairLabel(byPath, rel)}</span>
-              </div>
-              <div class="kw-list">${p.kws.map((k) => `<span class="kw-chip">${k}</span>`).join("")}</div>
-            </div>
-          `;
-        }).join("");
-      }
-      renderEggPoses();
-
-      // Daimaoegg 3 avatars
+      // Partner IP: Daimaoegg 3 auxiliary square avatars
       const EGG_AVATARS = [
-        { key: "mint", title: "薄荷青玉底（主推）", sub: "1024×1024 RGB · 全平台主头像与 Favicon 源图", path: "mascots/daimaoegg/daimaoegg-avatar-mint.png" },
-        { key: "dark", title: "深海墨青光晕底", sub: "1024×1024 RGB · 深色榜单与暗黑模式专用", path: "mascots/daimaoegg/daimaoegg-avatar-dark.png" },
-        { key: "alpha", title: "透明底居中版", sub: "1024×1024 RGBA · 自定义背景叠放", path: "mascots/daimaoegg/daimaoegg-avatar-alpha.png" },
+        { title: "薄荷青玉底（辅助头像）", sub: "1024×1024 RGB · 社群头像 / 彩蛋徽章", path: "mascots/daimaoegg/daimaoegg-avatar-mint.png", alpha: false },
+        { title: "深海墨青光晕底", sub: "1024×1024 RGB · 深色界面辅助头像", path: "mascots/daimaoegg/daimaoegg-avatar-dark.png", alpha: false },
+        { title: "透明底居中版", sub: "1024×1024 RGBA · 自由贴纸叠放", path: "mascots/daimaoegg/daimaoegg-avatar-alpha.png", alpha: true },
       ];
       document.getElementById("daimaoegg-avatars").innerHTML = EGG_AVATARS.map((a) => `
         <div class="asset-card" style="text-align:center;">
-          <div class="avatar-frame shape-circle" data-avatar-frame style="${a.key === 'alpha' ? 'background: var(--brand-surface-subtle);' : ''}">
+          <div class="avatar-frame shape-squircle" style="${a.alpha ? 'background: var(--brand-surface-subtle);' : ''}">
             <img src="../assets/${a.path}" alt="${a.title}" />
           </div>
           <div class="asset-title">${a.title}</div>
@@ -1300,79 +1388,7 @@
         </div>
       `).join("");
 
-      // FACE_CROP calibration preview (exact HostBadge.tsx math!)
-      const badgeSize = 84;
-      const border = 4;
-      const inner = badgeSize - border * 2;
-      document.getElementById("face-crop-grid").innerHTML = POSES.map((p) => {
-        const k = inner / p.crop.size;
-        const x0 = p.crop.cx - p.crop.size / 2;
-        const y0 = p.crop.top - 8;
-        const left = (-x0 * k).toFixed(2);
-        const top = (-y0 * k).toFixed(2);
-        const h = (1080 * k).toFixed(2);
-        return `
-          <div class="face-badge-item">
-            <div class="face-circle">
-              <img src="../assets/mascots/daimaoegg/poses/${p.key}.png" alt="${p.zh}"
-                   style="left:${left}px;top:${top}px;height:${h}px;" />
-            </div>
-            <div class="face-badge-label">${p.zh}</div>
-            <div class="face-badge-key">cx:${p.crop.cx} top:${p.crop.top}</div>
-          </div>
-        `;
-      }).join("");
-
-      // Legacy views & avatars
-      const LEGACY_BASE = [
-        { title: "旧版正面三视图", sub: "adai-3d-front.png · AI 一致性参考", path: "mascots/adai-legacy/adai-3d-front.png", isAvatar: false },
-        { title: "旧版侧面三视图", sub: "adai-3d-side.png · AI 一致性参考", path: "mascots/adai-legacy/adai-3d-side.png", isAvatar: false },
-        { title: "旧版背面三视图", sub: "adai-3d-back.png · AI 一致性参考", path: "mascots/adai-legacy/adai-3d-back.png", isAvatar: false },
-        { title: "旧版深海头像", sub: "adai-3d-avatar.png · 512×512", path: "mascots/adai-legacy/adai-3d-avatar.png", isAvatar: true },
-        { title: "旧版薄荷头像", sub: "adai-3d-avatar-mint.png · 512×512", path: "mascots/adai-legacy/adai-3d-avatar-mint.png", isAvatar: true },
-      ];
-      document.getElementById("legacy-views-avatars").innerHTML = LEGACY_BASE.map((item) => `
-        <div class="asset-card">
-          <div class="stage-surface stage-light" data-group-stage="legacy" style="height:210px;">
-            <img src="../assets/${item.path}" alt="${item.title}"
-                 style="${item.isAvatar ? 'width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--brand-ink);' : 'max-height:185px;'}" />
-          </div>
-          <div class="asset-meta">
-            <div>
-              <div class="asset-title">${item.title}</div>
-              <div class="asset-sub">${item.sub}</div>
-            </div>
-            <span class="size-badge">${sizePairLabel(byPath, item.path)}</span>
-          </div>
-        </div>
-      `).join("");
-
-      // Legacy 10 poses
-      let legacySurface = "stage-light";
-      let legacyMode = "full";
-      function renderLegacyPoses() {
-        document.getElementById("legacy-poses").innerHTML = POSES.map((p) => {
-          const file = legacyMode === "bust" ? `${p.key}-bust.png` : `${p.key}.png`;
-          const rel = `mascots/adai-legacy/poses/${file}`;
-          return `
-            <div class="asset-card">
-              <div class="stage-surface ${legacySurface} ${legacyMode === 'full' ? 'is-full' : ''}" data-group-stage="legacy">
-                <img src="../assets/${rel}" alt="${p.zh}" />
-              </div>
-              <div class="asset-meta">
-                <div>
-                  <div class="asset-title">${p.zh}</div>
-                  <div class="asset-sub">${file}</div>
-                </div>
-                <span class="size-badge">${sizePairLabel(byPath, rel)}</span>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-      renderLegacyPoses();
-
-      // WebP savings banner & comparison table
+      // WebP savings banner & table
       const webpRatio = sum.sourceBytes ? Math.max(2, (sum.webpBytes / sum.sourceBytes) * 100) : 8;
       document.getElementById("savings-banner").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
@@ -1423,8 +1439,8 @@
           groupEl.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           const surface = btn.getAttribute("data-surface");
+          if (group === "adai") adaiSurface = surface;
           if (group === "daimaoegg") eggSurface = surface;
-          if (group === "legacy") legacySurface = surface;
           document.querySelectorAll(`[data-group-stage="${group}"]`).forEach((st) => {
             st.classList.remove("stage-light", "stage-dark", "stage-checker");
             const nextCls = surface === "auto" ? st.getAttribute("data-default-bg") : surface;
@@ -1433,7 +1449,15 @@
         });
       });
 
-      // Pose full/bust switchers
+      // Full / Bust switchers
+      document.getElementById("adai-pose-mode").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-mode]");
+        if (!btn) return;
+        e.currentTarget.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        adaiMode = btn.getAttribute("data-mode");
+        renderAdaiPoses();
+      });
       document.getElementById("daimaoegg-pose-mode").addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-mode]");
         if (!btn) return;
@@ -1442,23 +1466,15 @@
         eggMode = btn.getAttribute("data-mode");
         renderEggPoses();
       });
-      document.getElementById("legacy-pose-mode").addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-mode]");
-        if (!btn) return;
-        e.currentTarget.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        legacyMode = btn.getAttribute("data-mode");
-        renderLegacyPoses();
-      });
 
-      // Avatar shape switcher
-      document.getElementById("avatar-shape-toggle").addEventListener("click", (e) => {
+      // 3D Adai avatar shape switcher
+      document.getElementById("adai-avatar-shape").addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-shape]");
         if (!btn) return;
         e.currentTarget.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const shape = btn.getAttribute("data-shape");
-        document.querySelectorAll("[data-avatar-frame]").forEach((f) => {
+        document.querySelectorAll("[data-adai-avatar-frame]").forEach((f) => {
           f.classList.remove("shape-circle", "shape-squircle", "shape-square");
           f.classList.add(shape);
         });

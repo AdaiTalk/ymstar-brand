@@ -1,11 +1,22 @@
 # @ymstar/brand
 
-「阿呆不废话」（新版 **呆毛蛋** & 旧版 **3D 人形阿呆**）跨项目品牌资产与设计令牌唯一真源包。
+「阿呆不废话」**双 IP 协同**跨项目品牌资产与设计令牌唯一真源包（**主 IP · 3D 阿呆** + **搭档 IP · 呆毛蛋**）。
 
-- **零运行时依赖（`"dependencies": {}`）**，框架无关，开箱兼容 **Remotion**、**Next.js（`ymstar-knowledge`）**、**Astro（`blog`）** 及任意静态站 / CDN。
-- **新旧全迁、互不覆盖**：同时托管新版「呆毛蛋」全套（4 张四视图 + 10 全身 / 10 半身 Pose + 3 版 `1024×1024` 头像 + 影棚主图 + 设计三视图）与旧版 3D 人形阿呆全套（三视图 + 10 全身 / 10 半身 Pose + 2 版 `512×512` 头像）。
-- **面向多端轻量化分发**：内置确定性生成的 WebP 透明镜像（总体积 `18.72 MB → 1.36 MB`，平均节省 **92.7%**）、多尺寸 `favicon.ico` / PWA 图标与 `1200×630` Open Graph 分享卡。
-- **机器可读清单与全量校验**：提供 ESM + CJS + `.d.ts`、`tokens.css`、`manifest.json`（含尺寸、通道、字节数与 `sha256`）、零依赖同步 CLI 与离线静态品牌预览页。
+- **零运行时依赖（`"dependencies": {}`）**，框架无关，开箱兼容 **Remotion（`ymstar-remotion`）**、**Next.js（`ymstar-knowledge`）**、**Astro（`blog`）** 及任意静态站 / CDN。
+- **主辅协同双 IP 体系**：
+  - **主 IP · 3D 阿呆（`adai`）**：承担视频封面主角、固定片尾、左下角主讲圆标（`AdaiHostBadge`）、品牌主视觉、全平台主头像与站点 Favicon。
+  - **搭档 IP · 呆毛蛋（`daimaoegg`）**：统一为无手指薄荷绿纯圆手形态，穿插出现在视频正片中承担情绪反应、边角探头观察（`peek`）、侧身引导（`guide`）与互动彩蛋；**不配置主讲圆标**。
+- **多端轻量化分发**：内置确定性生成的 WebP 透明镜像（总体积 `18.66 MB → 1.36 MB`，平均节省 **92.7%**）、基于 3D 阿呆薄荷主头像生成的多尺寸 `favicon.ico` / PWA 图标，以及 `1200×630` 双 IP 品牌分享卡 `og-brand-card.png`。
+- **完整工程保障**：提供 ESM + CJS + `.d.ts`、`tokens.css`、`manifest.json`（含宽×高、通道、字节数与 `sha256`）、零依赖同步 CLI 与离线可视化品牌预览页。
+
+---
+
+## 双 IP 分工一览
+
+| IP 角色 | 代码标识 | 核心职责 | 专属 Pose（10 套） | 主讲圆标 |
+| :--- | :--- | :--- | :--- | :---: |
+| **主 IP · 3D 阿呆** | `adai` | 视频封面、固定片尾、左下角主讲圆标、主视觉、主头像与 Favicon | `thumbs-up`, `point-screen`, `arms-crossed`, `thinking`, `shrug`, `hands-in-pockets`, `heart`, `wave`, `shocked`, `scratch-head` | ✅ 10 套 `ADAI_FACE_CROP` |
+| **搭档 IP · 呆毛蛋** | `daimaoegg` | 视频正片穿插出场（情绪反应、边角探头、侧身引导、互动彩蛋）、辅助头像 | `happy`, `guide`, `proud`, `thinking`, `shrug`, `peek`, `heart`, `wave`, `shocked`, `sweat`（全套纯圆手无手指） | ❌ 不配置 |
 
 ---
 
@@ -16,22 +27,22 @@ ymstar-brand/
 ├── assets/
 │   ├── wordmarks/                # 手写干笔刷字标（深/浅角标 + 主横幅标）
 │   ├── mascots/
-│   │   ├── daimaoegg/            # 新版呆毛蛋：四视图、3 头像、影棚主图、设计稿、poses/（10 全身 + 10 半身）
-│   │   └── adai-legacy/          # 旧版 3D 人形阿呆：三视图、2 头像、poses/（10 全身 + 10 半身）
+│   │   ├── adai/                 # 主 IP · 3D 阿呆：三视图、深海/薄荷主头像、poses/（10 全身 + 10 半身）
+│   │   └── daimaoegg/            # 搭档 IP · 呆毛蛋：四视图、辅助头像、影棚主图、设计稿、poses/（10 套纯圆手全身 + 贴底半身）
 │   └── web/
 │       ├── webp/                 # 与 wordmarks & mascots 严格镜像的 WebP（保留完整 Alpha）
-│       └── icons/                # favicon.ico(16/32/48)、16/32/180/192/512 PNG、1200×630 OG 卡
+│       └── icons/                # favicon.ico(16/32/48)、16/32/180/192/512 PNG（3D 阿呆主头像）、1200×630 og-brand-card.png
 ├── src/
-│   ├── tokens.ts                 # 双轨色板、字体/字阶、圆角/阴影/动效、MASCOT_POSE_META、FACE_CROP
+│   ├── tokens.ts                 # BRAND_IP_ROLES、双轨色板、字体/字阶、圆角/阴影/动效、ADAI_POSE_META、DAIMAOEGG_POSE_META、ADAI_FACE_CROP
 │   ├── assets.ts                 # 强类型路径常量与纯函数解析器（PNG/WebP、canonical/remotion、CDN）
 │   └── index.ts
 ├── dist/                         # 构建产物：index.mjs、index.cjs、index.d.ts、tokens.css、manifest.json
 ├── bin/
-│   └── ymstar-brand-sync.mjs     # 零依赖资产同步 CLI
+│   └── ymstar-brand-sync.mjs     # 零依赖资产同步 CLI（preset: all|remotion|web|adai|daimaoegg）
 ├── scripts/
-│   ├── build-web-assets.py       # 确定性生成 WebP 镜像、Favicon 与 OG 卡
+│   ├── build-web-assets.py       # 确定性生成 WebP 镜像、3D 阿呆 Favicon 与双 IP OG 卡
 │   ├── build.mjs                 # 编译 TS、生成 tokens.css、manifest.json 与预览数据
-│   └── verify.mjs                # 全量校验（tsc、ESM/CJS、PIL 完整性、CLI 实跑）
+│   └── verify.mjs                # 全量校验（tsc、ESM/CJS、PIL 完整性、CLI 全预设实跑）
 └── preview/
     └── index.html                # 纯静态离线可视化品牌预览页（直接双击即可打开）
 ```
@@ -56,54 +67,51 @@ npm install file:../ymstar-brand
 pnpm add github:ymstar/ymstar-brand
 ```
 
-> 包内已预构建 `dist/` 且 `prepare` 脚本支持 `--if-needed` 优雅回退，无论消费方是否安装 TypeScript 均可零构建直接消费。
-
 ---
 
 ## 三端接入指南
 
 ### 1. Remotion 视频工程（`ymstar-remotion`）
 
-1）将完整高保真原图同步到 `public/brand/`（`--preset remotion` 自动映射为 Remotion 既有路径布局，100% 兼容现有 `ADAI_TOKENS.brand.*` 引用）：
+1）将完整高保真原图同步到 `public/brand/`（`--preset remotion` 自动映射为 Remotion `public/brand/` 路径结构）：
 
 ```bash
 npx ymstar-brand-sync --preset remotion --out public/brand
 ```
 
-2）在 Remotion 代码中复用设计令牌、`FACE_CROP`、封面自动选姿与路径解析：
+2）主 IP 3D 阿呆负责封面/片尾/左下角主讲圆标，搭档 IP 呆毛蛋负责正片穿插互动：
 
 ```ts
 import { Easing, staticFile } from "remotion";
 import {
+  ADAI_FACE_CROP,
   BRAND_COLOR_PALETTE,
   BRAND_MOTION,
-  DAIMAOEGG_FACE_CROP,
   createBrandResolver,
   pickCoverPose,
   shouldFlipCoverPose,
+  shouldFlipDaimaoeggStagePose,
 } from "@ymstar/brand";
 
-// 绑定 Remotion 兼容布局 + staticFile 前缀
 const brand = createBrandResolver({
   basePath: "brand",
   layout: "remotion",
   format: "png",
 });
 
-// 1. 解析图片路径并交给 Remotion staticFile
-const logoSrc = staticFile(brand.wordmark("corner-light"));
-// -> staticFile("brand/adai-corner-light.png")
+// 1. 主 IP 3D 阿呆：封面自动选姿 + 主讲圆标精准坐标
+const coverPose = pickCoverPose("AI 自动剪辑工作流拆解", "一句废话都不多");
+const coverSrc = staticFile(brand.adaiPose(coverPose, "bust"));
+const coverFlip = shouldFlipCoverPose(coverPose);
+const hostCrop = ADAI_FACE_CROP[coverPose]; // { cx, top, size: 235 }
 
-const heroSrc = staticFile(brand.daimaoeggPose("thumbs-up", "bust"));
-// -> staticFile("brand/mascot/daimaoegg/poses/thumbs-up-bust.png")
+// 2. 搭档 IP 呆毛蛋：视频正片穿插出场（纯圆手专属 Pose）
+const peekSrc = staticFile(brand.daimaoeggPose("peek", "bust"));
+const guideSrc = staticFile(brand.daimaoeggPose("guide", "full"));
+const guideFlip = shouldFlipDaimaoeggStagePose("guide");
 
-// 2. 按封面文案自动匹配 Pose 与朝向翻转
-const pose = pickCoverPose("AI 自动剪辑工作流拆解", "一句废话都不多");
-const flip = shouldFlipCoverPose(pose);
-
-// 3. 直接接入确定性缓动曲线与精准头部裁切坐标
+// 3. 确定性缓动与品牌色
 const primaryEaseOut = Easing.bezier(...BRAND_MOTION.bezier.primary);
-const crop = DAIMAOEGG_FACE_CROP[pose]; // { cx, top, size }
 const accent = BRAND_COLOR_PALETTE.accentLight; // "#0D7A6F"
 ```
 
@@ -111,7 +119,7 @@ const accent = BRAND_COLOR_PALETTE.accentLight; // "#0D7A6F"
 
 ### 2. 知识站（Next.js 15 + Tailwind CSS v4，`ymstar-knowledge`）
 
-1）仅同步站点轻量资产到 `public/brand/`（约 **690 KB**：全部 7 个图标 + WebP 字标、头像与呆毛蛋四视图，避免塞入 18 MB+ 视频大图）：
+1）同步站点轻量包到 `public/brand/`（约 **0.83 MB**：全部 7 个图标 + WebP 字标、双方头像、3D 阿呆主半身与呆毛蛋四视图/探头）：
 
 ```bash
 pnpm exec ymstar-brand-sync --preset web --out public/brand
@@ -122,18 +130,9 @@ pnpm exec ymstar-brand-sync --preset web --out public/brand
 ```css
 @import "tailwindcss";
 @import "@ymstar/brand/tokens.css";
-
-/* 如需映射给既有变量名 */
-:root {
-  --bg-canvas: var(--brand-canvas);
-  --surface: var(--brand-surface);
-  --ink: var(--brand-ink);
-  --accent: var(--brand-accent);
-  --pop-gold: var(--brand-gold);
-}
 ```
 
-3）在 `app/layout.tsx` 配置 Metadata（Favicon + Apple Touch Icon + OG 卡片）与组件解析器：
+3）在 `app/layout.tsx` 配置站点 Metadata（主 IP Favicon + 双 IP OG 卡）与组件解析器：
 
 ```ts
 import type { Metadata } from "next";
@@ -155,13 +154,13 @@ export const metadata: Metadata = {
     apple: brand.webIcon("apple-touch-icon"),
   },
   openGraph: {
-    images: [{ url: brand.webIcon("og-daimaoegg-card"), width: 1200, height: 630 }],
+    images: [{ url: brand.webIcon("og-brand-card"), width: 1200, height: 630 }],
   },
 };
 
-// 页面组件中直接调用轻量 WebP（仅 11~25 KB）
-// <img src={brand.daimaoeggAvatar("mint")} alt="呆毛蛋" />
-// <img src={brand.wordmark("brush-banner")} alt="阿呆不废话" />
+// 页面中直接消费轻量 WebP
+// <img src={brand.adaiAvatar("mint")} alt="3D 阿呆" />
+// <img src={brand.daimaoeggPose("peek", "bust")} alt="呆毛蛋探头" />
 ```
 
 ---
@@ -174,7 +173,7 @@ export const metadata: Metadata = {
 npx ymstar-brand-sync --preset web --out public/brand
 ```
 
-2）在基础布局 `src/layouts/BaseLayout.astro` 引入 CSS 令牌与站点图标：
+2）在 `src/layouts/BaseLayout.astro` 引入 CSS 令牌与站点图标：
 
 ```astro
 ---
@@ -182,7 +181,7 @@ import "@ymstar/brand/tokens.css";
 import { BRAND_IDENTITY, createBrandResolver } from "@ymstar/brand";
 
 const brand = createBrandResolver({ basePath: "/brand", format: "webp" });
-const ogImage = new URL(brand.webIcon("og-daimaoegg-card"), Astro.site);
+const ogImage = new URL(brand.webIcon("og-brand-card"), Astro.site);
 ---
 <html lang="zh-CN" data-brand-theme="light">
   <head>
@@ -201,32 +200,7 @@ const ogImage = new URL(brand.webIcon("og-daimaoegg-card"), Astro.site);
 </html>
 ```
 
-3）如需在 `tailwind.config.mjs` 复用设计令牌，可直接从 `@ymstar/brand` 导入 `BRAND_COLORS` 与 `BRAND_TYPOGRAPHY`：
-
-```js
-import { BRAND_COLORS, BRAND_TYPOGRAPHY } from "@ymstar/brand";
-
-export default {
-  theme: {
-    extend: {
-      colors: {
-        brand: {
-          canvas: BRAND_COLORS.light.canvas,
-          accent: BRAND_COLORS.light.accent,
-          gold: BRAND_COLORS.light.gold,
-          ink: BRAND_COLORS.light.ink,
-        },
-      },
-      fontFamily: {
-        sans: [BRAND_TYPOGRAPHY.families.sans],
-        serif: [BRAND_TYPOGRAPHY.families.display],
-      },
-    },
-  },
-};
-```
-
-> 若使用独立图床或 OSS/CDN，只需改传 `createBrandResolver({ baseUrl: "https://cdn.adai.dev/brand", format: "webp" })`。
+> 若使用独立图床或 OSS/CDN，只需改传 `createBrandResolver({ baseUrl: "https://cdn.ymstar.cn/brand", format: "webp" })`。
 
 ---
 
@@ -238,41 +212,41 @@ ymstar-brand-sync --out <dir> [--preset <name>] [--format <png|webp|both>] [--cl
 
 | Preset | 默认格式 | 文件数 | 典型体积 | 适用场景 |
 | :--- | :--- | ---: | ---: | :--- |
-| `all` | `both` | 121 | ~20.5 MB | 全量归档、私有 CDN 镜像上传 |
-| `remotion` | `png` | 57 | ~18.7 MB | `ymstar-remotion` 的 `public/brand/`（兼容旧路径） |
-| `web` | `webp` | 19 | ~690 KB | Next.js 知识站 / Astro 个人站（icons + 字标 + 头像 + 呆毛蛋四视图） |
-| `daimaoegg` | `both` | 71 | ~14.7 MB | 仅需新版呆毛蛋全套与公共字标/图标的项目 |
-| `legacy` | `png` | 28 | ~6.4 MB | 仅需旧版 3D 人形阿呆的兼容工程 |
+| `all` | `both` | 121 | ~20.5 MB | 全量分发、私有 CDN 镜像上传 |
+| `remotion` | `png` | 57 | ~18.7 MB | `ymstar-remotion` 的 `public/brand/` 兼容目录 |
+| `web` | `webp` | 21 | ~830 KB | Next.js 知识站 / Astro 个人站（icons + 字标 + 双方头像 + 呆毛蛋四视图与 `peek`） |
+| `adai` | `both` | 63 | ~7.6 MB | 主 IP 3D 阿呆全套 + 字标 + 站点 icons |
+| `daimaoegg` | `both` | 64 | ~13.7 MB | 搭档 IP 呆毛蛋全套（含 10 套纯圆手 Pose）+ 字标 |
 
 ---
 
 ## 离线可视化品牌预览
 
-在浏览器中直接打开 [`preview/index.html`](./preview/index.html)（无需启动任何开发服务器）：
+在浏览器中直接打开 [`preview/index.html`](./preview/index.html)（无需启动服务器）：
 
-- 浅色「纸与青玉」与深色「深海墨青」一键切换
-- 色板点击复制 Hex / CSS 变量
-- 字标、四视图、10 套全身/半身 Pose 浅底/深底/透明格实时检验
-- 3 版头像圆形/圆角/方形预览 + 10 套 `DAIMAOEGG_FACE_CROP` 主讲圆标实机校准
-- PNG vs WebP 逐文件体积压缩对比、Favicon 浏览器页签模拟与 OG 卡片预览
+- 首屏展示 **3D 阿呆（主视觉）× 呆毛蛋（角落探头搭档）** 与双 IP 分工矩阵
+- 浅色「纸与青玉」与深色「深海墨青」一键切换、色板点击复制 Hex / CSS 变量
+- 主 IP 3D 阿呆主区：官方主头像、10 套 `ADAI_FACE_CROP` 主讲圆标实机校准、三视图与 10 套封面/片尾 Pose
+- 搭档 IP 呆毛蛋区：10 套纯圆手无手指专属视频穿插 Pose（全身/方案 A 贴底半身切换）、四视图与辅助头像
+- 基于 3D 阿呆薄荷主头像的 Favicon 模拟、双 IP `og-brand-card.png` 与 PNG vs WebP 体积对比
 
 ---
 
-## 3D 源工程归档与资产更新流程
+## 3D 源工程与资产更新流程
 
-Blender 3D 源工程体积较大，**严禁提交入 Git 仓库**（已在 `.gitignore` 中排除 `*.blend`），仅在本机归档维护：
+Blender 3D 源工程体积较大，**严禁提交入 Git 仓库**（已在 `.gitignore` 中排除 `*.blend`），仅在本机素材库维护：
 
 
 ### 新增或替换资产后的标准更新流
 
 ```bash
-# 1. 将新导出的高保真 PNG/JPG 放入 assets/wordmarks/ 或 assets/mascots/
-# 2. 确定性重建全部 WebP 镜像、Favicon 与 OG 分享卡
+# 1. 更新 assets/wordmarks/、assets/mascots/adai/ 或 assets/mascots/daimaoegg/ 原图
+# 2. 确定性重建全部 WebP 镜像、3D 阿呆 Favicon 与双 IP OG 分享卡
 npm run build:web
 
 # 3. 重新编译 TS、生成 dist/tokens.css、dist/manifest.json 与预览数据
 npm run build
 
-# 4. 运行全量校验（类型检查 + ESM/CJS 冒烟 + PIL 图像完整性 + CLI 实跑）
+# 4. 运行全量校验（tsc + ESM/CJS + PIL 图像完整性 + CLI 全预设实跑）
 npm run verify
 ```
