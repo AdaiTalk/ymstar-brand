@@ -677,8 +677,8 @@
       "width": 1200,
       "height": 630,
       "channels": "RGB",
-      "bytes": 298754,
-      "sha256": "b5057bc5792618d3f85a1edfe502e9f4e800e767e9fcc1a303baf0f1a0930a82"
+      "bytes": 288601,
+      "sha256": "962da31bf581cf336719fb28c09bd0ed212706586be3f99c312c714471aa9304"
     },
     {
       "path": "web/webp/mascots/adai/adai-3d-avatar-mint.webp",
@@ -2008,8 +2008,8 @@
       "width": 1200,
       "height": 630,
       "channels": "RGB",
-      "bytes": 298754,
-      "sha256": "b5057bc5792618d3f85a1edfe502e9f4e800e767e9fcc1a303baf0f1a0930a82"
+      "bytes": 288601,
+      "sha256": "962da31bf581cf336719fb28c09bd0ed212706586be3f99c312c714471aa9304"
     },
     "web/webp/mascots/adai/adai-3d-avatar-mint.webp": {
       "path": "web/webp/mascots/adai/adai-3d-avatar-mint.webp",

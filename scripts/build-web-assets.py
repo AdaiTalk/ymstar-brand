@@ -240,27 +240,21 @@ def build_og_card() -> None:
     card_shadow = card_shadow.filter(ImageFilter.GaussianBlur(24 * S))
     canvas = Image.alpha_composite(canvas, card_shadow)
 
-    # Build card interior layer so characters clip cleanly to the card's rounded bottom corners
+    # Build card interior layer with a clean soft warm-white -> pale-mint vertical gradient (no circular rings)
     card_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(card_layer)
-    cd.rounded_rectangle(
-        (card_x0, card_y0, card_x1, card_y1),
-        radius=card_r,
-        fill=(255, 255, 255, 242),
-    )
-    card_cx = (card_x0 + card_x1) // 2 - 22 * S
-    card_cy = (card_y0 + card_y1) // 2 + 10 * S
-    r_inner = 152 * S
-    r_outer = 172 * S
-    cd.ellipse(
-        (card_cx - r_inner, card_cy - r_inner, card_cx + r_inner, card_cy + r_inner),
-        fill=(227, 243, 240, 224),
-    )
-    cd.ellipse(
-        (card_cx - r_outer, card_cy - r_outer, card_cx + r_outer, card_cy + r_outer),
-        outline=(43, 181, 164, 92),
-        width=2 * S,
-    )
+    card_w = card_x1 - card_x0
+    card_h = card_y1 - card_y0
+    grad_strip = Image.new("RGBA", (1, card_h))
+    top_col = (255, 255, 255, 246)
+    bot_col = (233, 245, 241, 246)
+    for y in range(card_h):
+        t = y / max(1, card_h - 1)
+        grad_strip.putpixel(
+            (0, y),
+            tuple(int(round(top_col[c] + (bot_col[c] - top_col[c]) * t)) for c in range(4)),
+        )
+    card_bg = grad_strip.resize((card_w, card_h), Image.Resampling.BILINEAR)
+    card_layer.paste(card_bg, (card_x0, card_y0))
 
     # 1) Primary IP: 3D Adai (thumbs-up bust, tall & flush to card bottom)
     adai_path = ASSETS_DIR / "mascots" / "adai" / "poses" / "thumbs-up-bust.png"
