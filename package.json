@@ -1,0 +1,49 @@
+{
+  "name": "@ymstar/brand",
+  "version": "1.0.0",
+  "description": "阿呆不废话（呆毛蛋 & 3D 人形阿呆）跨项目品牌资产与设计令牌包",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./manifest.json": "./dist/manifest.json",
+    "./assets/*": "./assets/*"
+  },
+  "bin": {
+    "ymstar-brand-sync": "./bin/ymstar-brand-sync.mjs"
+  },
+  "files": [
+    "assets",
+    "bin",
+    "dist",
+    "preview",
+    "scripts/build.mjs",
+    "src",
+    "README.md",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "scripts": {
+    "build:web": "python3 scripts/build-web-assets.py",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs",
+    "prepare": "node scripts/build.mjs --if-needed"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
