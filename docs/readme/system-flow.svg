@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200" height="404" viewBox="0 0 1200 404"
      role="img" aria-labelledby="flow-title flow-desc">
-  <title id="flow-title">@ymstar/brand 单一真源到三端同步架构与双轨色板</title>
-  <desc id="flow-desc">展示 @ymstar/brand 如何从一份设计令牌与品牌原图真源出发，经确定性构建生成双格式包、CSS 双轨变量、WebP 镜像与图标，再通过零依赖 CLI 一键同步到 Remotion、Next.js 与 Astro，并附浅色纸与青玉及深色深海墨青双轨色板。</desc>
+  <title id="flow-title">3 步将 ymstar-brand 改造成你的多端个人品牌套件</title>
+  <desc id="flow-desc">展示定制改造流程：第一步替换 src/tokens.ts 品牌配色与 assets/ 原图；第二步运行自动构建生成双格式包、tokens.css、WebP 镜像、站点图标与预览页；第三步推到你自己的仓库并用 CLI 同步到视频、网站与博客，底部附浅色与深色双轨色板范例。</desc>
 
   <defs>
     <clipPath id="flow-board-clip">
@@ -22,38 +22,38 @@
   <g id="header">
     <text x="44" y="56"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif"
-          font-size="28" font-weight="800" fill="#111A17">一份品牌真源，三端按需分发</text>
-    <rect x="854" y="30" width="302" height="32" rx="16" fill="#E3F3F0"/>
-    <text x="1005" y="52" text-anchor="middle"
+          font-size="28" font-weight="800" fill="#111A17">3 步改造成你自己的品牌套件</text>
+    <rect x="866" y="30" width="290" height="32" rx="16" fill="#E3F3F0"/>
+    <text x="1011" y="52" text-anchor="middle"
           font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-          font-size="16" font-weight="700" fill="#0D7A6F">0 RUNTIME DEPS · 121 ASSETS</text>
+          font-size="16" font-weight="700" fill="#0D7A6F">FORK · CUSTOMIZE · SYNC</text>
   </g>
 
-  <!-- Step 1: Source -->
-  <g id="stage-source">
+  <!-- Step 1: Customize -->
+  <g id="stage-customize">
     <rect x="44" y="84" width="332" height="200" rx="18" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5"/>
-    <rect x="64" y="104" width="126" height="28" rx="14" fill="#E3F3F0"/>
-    <text x="127" y="123" text-anchor="middle"
+    <rect x="64" y="104" width="144" height="28" rx="14" fill="#E3F3F0"/>
+    <text x="136" y="123" text-anchor="middle"
           font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-          font-size="16" font-weight="700" fill="#0D7A6F">01 SOURCE</text>
-    <text x="204" y="124"
+          font-size="15" font-weight="700" fill="#0D7A6F">01 CUSTOMIZE</text>
+    <text x="220" y="124"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="20" font-weight="700" fill="#111A17">唯一真源</text>
+          font-size="20" font-weight="700" fill="#111A17">换上你的真源</text>
 
     <circle cx="72" cy="164" r="4.5" fill="#0D7A6F"/>
     <text x="88" y="170"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">双轨色板、字体与动效令牌</text>
+          font-size="19" font-weight="600" fill="#111A17">改 tokens.ts 色板与品牌信息</text>
 
     <circle cx="72" cy="206" r="4.5" fill="#0D7A6F"/>
     <text x="88" y="212"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">强类型路径解析与封面选姿</text>
+          font-size="19" font-weight="600" fill="#111A17">替换 assets/ 字标、头像与 IP</text>
 
     <circle cx="72" cy="248" r="4.5" fill="#0D7A6F"/>
     <text x="88" y="254"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">57 张双 IP 与干笔刷原图</text>
+          font-size="19" font-weight="600" fill="#111A17">改成你自己的包名与 CLI 名</text>
   </g>
 
   <!-- Arrow 1 -->
@@ -62,31 +62,31 @@
     <polyline points="410,174 422,184 410,194"/>
   </g>
 
-  <!-- Step 2: Build -->
-  <g id="stage-build">
+  <!-- Step 2: Generate -->
+  <g id="stage-generate">
     <rect x="434" y="84" width="332" height="200" rx="18" fill="#FFFFFF" stroke="#0D7A6F" stroke-width="2"/>
-    <rect x="454" y="104" width="116" height="28" rx="14" fill="#0D7A6F"/>
-    <text x="512" y="123" text-anchor="middle"
+    <rect x="454" y="104" width="138" height="28" rx="14" fill="#0D7A6F"/>
+    <text x="523" y="123" text-anchor="middle"
           font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-          font-size="16" font-weight="700" fill="#FFFFFF">02 BUILD</text>
-    <text x="584" y="124"
+          font-size="15" font-weight="700" fill="#FFFFFF">02 GENERATE</text>
+    <text x="604" y="124"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="20" font-weight="700" fill="#111A17">确定性构建</text>
+          font-size="20" font-weight="700" fill="#111A17">一键自动构建</text>
 
     <circle cx="462" cy="164" r="4.5" fill="#0D7A6F"/>
     <text x="478" y="170"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">ESM + CJS + .d.ts + tokens.css</text>
+          font-size="19" font-weight="600" fill="#111A17">输出 ESM / CJS / tokens.css</text>
 
     <circle cx="462" cy="206" r="4.5" fill="#0D7A6F"/>
     <text x="478" y="212"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">WebP 透明镜像（体积 -92.7%）</text>
+          font-size="19" font-weight="600" fill="#111A17">批量压缩透明 WebP（约 -92%）</text>
 
     <circle cx="462" cy="248" r="4.5" fill="#0D7A6F"/>
     <text x="478" y="254"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">7 尺寸站点图标 + OG 分享卡</text>
+          font-size="19" font-weight="600" fill="#111A17">自动出 Favicon、OG 卡与手册</text>
   </g>
 
   <!-- Arrow 2 -->
@@ -98,28 +98,28 @@
   <!-- Step 3: Sync -->
   <g id="stage-sync">
     <rect x="824" y="84" width="332" height="200" rx="18" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5"/>
-    <rect x="844" y="104" width="112" height="28" rx="14" fill="#F2C94C"/>
-    <text x="900" y="123" text-anchor="middle"
+    <rect x="844" y="104" width="108" height="28" rx="14" fill="#F2C94C"/>
+    <text x="898" y="123" text-anchor="middle"
           font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-          font-size="16" font-weight="700" fill="#111A17">03 SYNC</text>
-    <text x="970" y="124"
+          font-size="15" font-weight="700" fill="#111A17">03 SYNC</text>
+    <text x="966" y="124"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="20" font-weight="700" fill="#111A17">三端按需同步</text>
+          font-size="20" font-weight="700" fill="#111A17">分发给你的项目</text>
 
     <circle cx="852" cy="164" r="4.5" fill="#0D7A6F"/>
     <text x="868" y="170"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">Remotion：57 张高保真 PNG</text>
+          font-size="19" font-weight="600" fill="#111A17">推送到你自己的私有 / 公开仓</text>
 
     <circle cx="852" cy="206" r="4.5" fill="#0D7A6F"/>
     <text x="868" y="212"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">Next.js / Astro：830 KB WebP</text>
+          font-size="19" font-weight="600" fill="#111A17">视频工程：一键同步高清原图</text>
 
     <circle cx="852" cy="248" r="4.5" fill="#0D7A6F"/>
     <text x="868" y="254"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="19" font-weight="600" fill="#111A17">单 IP / 全量 / 静态 CDN 镜像</text>
+          font-size="19" font-weight="600" fill="#111A17">站点 / 博客：同步 830 KB 轻包</text>
   </g>
 
   <!-- Dual-Track Color Token Bar -->
@@ -128,11 +128,10 @@
     <rect x="44" y="304" width="548" height="72" rx="16" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5"/>
     <text x="66" y="335"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="18" font-weight="700" fill="#111A17">浅色主轨 · 纸与青玉</text>
+          font-size="18" font-weight="700" fill="#111A17">浅色主轨范例 · 纸与青玉</text>
     <text x="66" y="360"
           font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-          font-size="16" fill="#52635D">:root / daylight</text>
-    <!-- 5 swatches aligned symmetrically with 18px right padding: x=314..574 -->
+          font-size="15" fill="#52635D">改 tokens.ts 即可整套换色</text>
     <rect x="314" y="318" width="44" height="44" rx="10" fill="#F5F7F4" stroke="#D2DBD6" stroke-width="1.5"/>
     <rect x="368" y="318" width="44" height="44" rx="10" fill="#111A17"/>
     <rect x="422" y="318" width="44" height="44" rx="10" fill="#0D7A6F"/>
@@ -143,11 +142,10 @@
     <rect x="608" y="304" width="548" height="72" rx="16" fill="#0C1311" stroke="#243530" stroke-width="1.5"/>
     <text x="630" y="335"
           font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
-          font-size="18" font-weight="700" fill="#F3F7F5">深色副轨 · 深海墨青</text>
+          font-size="18" font-weight="700" fill="#F3F7F5">深色副轨范例 · 深海墨青</text>
     <text x="630" y="360"
           font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
           font-size="15" fill="#8FA79F">[data-brand-theme="dark"]</text>
-    <!-- 5 swatches aligned cleanly inside card: x=878..1138 (18px right padding) -->
     <rect x="878" y="318" width="44" height="44" rx="10" fill="#131D1A" stroke="#314640" stroke-width="1.5"/>
     <rect x="932" y="318" width="44" height="44" rx="10" fill="#F3F7F5"/>
     <rect x="986" y="318" width="44" height="44" rx="10" fill="#2BB5A4"/>
