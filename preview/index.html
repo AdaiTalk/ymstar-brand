@@ -718,7 +718,7 @@
     <div class="topbar-inner">
       <a class="brand-lockup" href="#">
         <img id="header-wordmark" src="../assets/wordmarks/adai-corner-light.png" alt="阿呆不废话" />
-        <span class="pkg-pill">@ymstar/brand v1.0.0</span>
+        <span class="pkg-pill" id="pkg-version-pill">@ymstar/brand v1.1.0</span>
       </a>
       <nav class="nav-links">
         <a href="#colors">色板</a>
@@ -1204,6 +1204,10 @@
     loadManifest().then((manifest) => {
       const byPath = manifest.byPath || {};
       const sum = manifest.summary || {};
+      const verEl = document.getElementById("pkg-version-pill");
+      if (verEl && manifest.version) {
+        verEl.textContent = `${manifest.package || "@ymstar/brand"} v${manifest.version}`;
+      }
 
       document.getElementById("hero-stats").innerHTML = `
         <div class="stat-card"><div class="stat-val">${sum.totalAssets || 121}</div><div class="stat-lbl">全量校验资产</div></div>

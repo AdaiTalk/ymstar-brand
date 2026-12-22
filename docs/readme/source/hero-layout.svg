@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="448" viewBox="0 0 1200 448"
+     role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">@ymstar/brand 双 IP 品牌资产与设计令牌中枢</title>
+  <desc id="hero-desc">阿呆不废话双 IP（主 IP 3D 阿呆与搭档 IP 呆毛蛋）跨项目品牌资产与设计令牌库 Hero 布局源文件，用于与高保真透明原图合成为 hero.png。</desc>
+
+  <defs>
+    <radialGradient id="glow-jade" cx="84%" cy="16%" r="48%">
+      <stop offset="0%" stop-color="#0D7A6F" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0D7A6F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-gold" cx="12%" cy="92%" r="42%">
+      <stop offset="0%" stop-color="#F2C94C" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F2C94C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stage-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4F3EE"/>
+    </linearGradient>
+    <clipPath id="board-clip">
+      <rect x="1" y="1" width="1198" height="446" rx="26"/>
+    </clipPath>
+    <clipPath id="stage-clip">
+      <rect x="742" y="42" width="414" height="366" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main canvas -->
+  <g clip-path="url(#board-clip)">
+    <rect x="0" y="0" width="1200" height="448" fill="#F5F7F4"/>
+    <rect x="0" y="0" width="1200" height="448" fill="url(#glow-jade)"/>
+    <rect x="0" y="0" width="1200" height="448" fill="url(#glow-gold)"/>
+    <!-- Top jade + gold brand bar -->
+    <rect x="0" y="0" width="990" height="8" fill="#0D7A6F"/>
+    <rect x="990" y="0" width="210" height="8" fill="#F2C94C"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="446" rx="26" fill="none" stroke="#D5DFDA" stroke-width="2"/>
+
+  <!-- Left editorial copy block -->
+  <g id="title-block">
+    <!-- Reserved slot for hand-brushed wordmark (x=56, y=38, h=64) -->
+    <g id="slot-wordmark"/>
+
+    <!-- Package badge -->
+    <rect x="256" y="54" width="224" height="34" rx="17" fill="#E3F3F0" stroke="#B6DFD9" stroke-width="1.2"/>
+    <text x="368" y="77" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#0D7A6F">@ymstar/brand · v1.1.0</text>
+
+    <!-- Main headline -->
+    <text x="60" y="176"
+          font-family="'Songti SC', 'Noto Serif SC', Georgia, serif"
+          font-size="52" font-weight="900" fill="#111A17">双 IP 品牌资产</text>
+    <!-- Signature gold highlight brush under second line -->
+    <rect x="58" y="226" width="372" height="22" rx="8" fill="#F2C94C" fill-opacity="0.82"/>
+    <text x="60" y="242"
+          font-family="'Songti SC', 'Noto Serif SC', Georgia, serif"
+          font-size="52" font-weight="900" fill="#111A17">与设计令牌中枢</text>
+
+    <!-- Plain-language value proposition -->
+    <text x="60" y="290"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif"
+          font-size="21" font-weight="500" fill="#4B5D57">零运行时依赖，一套真源驱动 Remotion、Next.js 与 Astro</text>
+
+    <!-- Proof metric pills -->
+    <g id="metric-strip" transform="translate(60 322)">
+      <rect x="0" y="0" width="184" height="62" rx="14" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5"/>
+      <text x="18" y="31"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="22" font-weight="800" fill="#0D7A6F">121 项</text>
+      <text x="18" y="52"
+            font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="15" font-weight="600" fill="#52635D">全量校验品牌资产</text>
+
+      <rect x="198" y="0" width="194" height="62" rx="14" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5"/>
+      <text x="216" y="31"
+            font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+            font-size="22" font-weight="800" fill="#0D7A6F">-92.7%</text>
+      <text x="216" y="52"
+            font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="15" font-weight="600" fill="#52635D">WebP 透明镜像压缩</text>
+
+      <rect x="406" y="0" width="234" height="62" rx="14" fill="#0C1311"/>
+      <circle cx="430" cy="31" r="7" fill="#2BB5A4"/>
+      <text x="448" y="29"
+            font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+            font-size="15" font-weight="700" fill="#F3F7F5">浅色纸与青玉 · 深海墨青</text>
+      <rect x="448" y="38" width="24" height="10" rx="3" fill="#F5F7F4"/>
+      <rect x="478" y="38" width="24" height="10" rx="3" fill="#0D7A6F"/>
+      <rect x="508" y="38" width="24" height="10" rx="3" fill="#F2C94C"/>
+      <rect x="538" y="38" width="24" height="10" rx="3" fill="#2BB5A4"/>
+      <rect x="568" y="38" width="24" height="10" rx="3" fill="#C93B32"/>
+    </g>
+  </g>
+
+  <!-- Right Dual-IP specimen pedestal -->
+  <g id="dual-ip-stage">
+    <rect x="742" y="42" width="414" height="366" rx="24" fill="url(#stage-grad)" stroke="#BDDAD4" stroke-width="1.8"/>
+
+    <!-- Subtle specimen registration hairlines (explicitly fill="none"!) -->
+    <g fill="none" stroke="#0D7A6F" stroke-opacity="0.32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M758 70 V56 H772"/>
+      <path d="M1140 70 V56 H1126"/>
+      <path d="M758 380 V394 H772"/>
+      <path d="M1140 380 V394 H1126"/>
+    </g>
+
+    <!-- Specimen top label -->
+    <rect x="774" y="56" width="212" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.94" stroke="#D5E4E0" stroke-width="1.2"/>
+    <text x="880" y="76" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="14" font-weight="700" fill="#0D7A6F">DUAL IP · 10 + 10 POSES</text>
+
+    <!-- Reserved raster subject layers (clipped to stage) -->
+    <g id="slot-mascots" clip-path="url(#stage-clip)"/>
+  </g>
+</svg>

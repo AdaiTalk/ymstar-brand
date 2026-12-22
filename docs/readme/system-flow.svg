@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="404" viewBox="0 0 1200 404"
+     role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">@ymstar/brand 单一真源到三端同步架构与双轨色板</title>
+  <desc id="flow-desc">展示 @ymstar/brand 如何从一份设计令牌与品牌原图真源出发，经确定性构建生成双格式包、CSS 双轨变量、WebP 镜像与图标，再通过零依赖 CLI 一键同步到 Remotion、Next.js 与 Astro，并附浅色纸与青玉及深色深海墨青双轨色板。</desc>
+
+  <defs>
+    <clipPath id="flow-board-clip">
+      <rect x="1" y="1" width="1198" height="402" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer editorial board with clean clipped top stripe -->
+  <g clip-path="url(#flow-board-clip)">
+    <rect x="0" y="0" width="1200" height="404" fill="#F5F7F4"/>
+    <rect x="0" y="0" width="990" height="8" fill="#0D7A6F"/>
+    <rect x="990" y="0" width="210" height="8" fill="#F2C94C"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="402" rx="24" fill="none" stroke="#D8E0DC" stroke-width="2"/>
+
+  <!-- Header -->
+  <g id="header">
+    <text x="44" y="56"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif"
+          font-size="28" font-weight="800" fill="#111A17">一份品牌真源，三端按需分发</text>
+    <rect x="854" y="30" width="302" height="32" rx="16" fill="#E3F3F0"/>
+    <text x="1005" y="52" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#0D7A6F">0 RUNTIME DEPS · 121 ASSETS</text>
+  </g>
+
+  <!-- Step 1: Source -->
+  <g id="stage-source">
+    <rect x="44" y="84" width="332" height="200" rx="18" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5"/>
+    <rect x="64" y="104" width="126" height="28" rx="14" fill="#E3F3F0"/>
+    <text x="127" y="123" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#0D7A6F">01 SOURCE</text>
+    <text x="204" y="124"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="20" font-weight="700" fill="#111A17">唯一真源</text>
+
+    <circle cx="72" cy="164" r="4.5" fill="#0D7A6F"/>
+    <text x="88" y="170"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">双轨色板、字体与动效令牌</text>
+
+    <circle cx="72" cy="206" r="4.5" fill="#0D7A6F"/>
+    <text x="88" y="212"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">强类型路径解析与封面选姿</text>
+
+    <circle cx="72" cy="248" r="4.5" fill="#0D7A6F"/>
+    <text x="88" y="254"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">57 张双 IP 与干笔刷原图</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <g id="arrow-1" stroke="#0D7A6F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="386" y1="184" x2="420" y2="184"/>
+    <polyline points="410,174 422,184 410,194"/>
+  </g>
+
+  <!-- Step 2: Build -->
+  <g id="stage-build">
+    <rect x="434" y="84" width="332" height="200" rx="18" fill="#FFFFFF" stroke="#0D7A6F" stroke-width="2"/>
+    <rect x="454" y="104" width="116" height="28" rx="14" fill="#0D7A6F"/>
+    <text x="512" y="123" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#FFFFFF">02 BUILD</text>
+    <text x="584" y="124"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="20" font-weight="700" fill="#111A17">确定性构建</text>
+
+    <circle cx="462" cy="164" r="4.5" fill="#0D7A6F"/>
+    <text x="478" y="170"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">ESM + CJS + .d.ts + tokens.css</text>
+
+    <circle cx="462" cy="206" r="4.5" fill="#0D7A6F"/>
+    <text x="478" y="212"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">WebP 透明镜像（体积 -92.7%）</text>
+
+    <circle cx="462" cy="248" r="4.5" fill="#0D7A6F"/>
+    <text x="478" y="254"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">7 尺寸站点图标 + OG 分享卡</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <g id="arrow-2" stroke="#0D7A6F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="776" y1="184" x2="810" y2="184"/>
+    <polyline points="800,174 812,184 800,194"/>
+  </g>
+
+  <!-- Step 3: Sync -->
+  <g id="stage-sync">
+    <rect x="824" y="84" width="332" height="200" rx="18" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5"/>
+    <rect x="844" y="104" width="112" height="28" rx="14" fill="#F2C94C"/>
+    <text x="900" y="123" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" font-weight="700" fill="#111A17">03 SYNC</text>
+    <text x="970" y="124"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="20" font-weight="700" fill="#111A17">三端按需同步</text>
+
+    <circle cx="852" cy="164" r="4.5" fill="#0D7A6F"/>
+    <text x="868" y="170"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">Remotion：57 张高保真 PNG</text>
+
+    <circle cx="852" cy="206" r="4.5" fill="#0D7A6F"/>
+    <text x="868" y="212"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">Next.js / Astro：830 KB WebP</text>
+
+    <circle cx="852" cy="248" r="4.5" fill="#0D7A6F"/>
+    <text x="868" y="254"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="19" font-weight="600" fill="#111A17">单 IP / 全量 / 静态 CDN 镜像</text>
+  </g>
+
+  <!-- Dual-Track Color Token Bar -->
+  <g id="dual-track-tokens">
+    <!-- Light track (x=44..592, width=548) -->
+    <rect x="44" y="304" width="548" height="72" rx="16" fill="#FFFFFF" stroke="#DCE4DF" stroke-width="1.5"/>
+    <text x="66" y="335"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" font-weight="700" fill="#111A17">浅色主轨 · 纸与青玉</text>
+    <text x="66" y="360"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" fill="#52635D">:root / daylight</text>
+    <!-- 5 swatches aligned symmetrically with 18px right padding: x=314..574 -->
+    <rect x="314" y="318" width="44" height="44" rx="10" fill="#F5F7F4" stroke="#D2DBD6" stroke-width="1.5"/>
+    <rect x="368" y="318" width="44" height="44" rx="10" fill="#111A17"/>
+    <rect x="422" y="318" width="44" height="44" rx="10" fill="#0D7A6F"/>
+    <rect x="476" y="318" width="44" height="44" rx="10" fill="#F2C94C"/>
+    <rect x="530" y="318" width="44" height="44" rx="10" fill="#C93B32"/>
+
+    <!-- Dark track (x=608..1156, width=548) -->
+    <rect x="608" y="304" width="548" height="72" rx="16" fill="#0C1311" stroke="#243530" stroke-width="1.5"/>
+    <text x="630" y="335"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif"
+          font-size="18" font-weight="700" fill="#F3F7F5">深色副轨 · 深海墨青</text>
+    <text x="630" y="360"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="15" fill="#8FA79F">[data-brand-theme="dark"]</text>
+    <!-- 5 swatches aligned cleanly inside card: x=878..1138 (18px right padding) -->
+    <rect x="878" y="318" width="44" height="44" rx="10" fill="#131D1A" stroke="#314640" stroke-width="1.5"/>
+    <rect x="932" y="318" width="44" height="44" rx="10" fill="#F3F7F5"/>
+    <rect x="986" y="318" width="44" height="44" rx="10" fill="#2BB5A4"/>
+    <rect x="1040" y="318" width="44" height="44" rx="10" fill="#F2C94C"/>
+    <rect x="1094" y="318" width="44" height="44" rx="10" fill="#8FA79F"/>
+  </g>
+</svg>

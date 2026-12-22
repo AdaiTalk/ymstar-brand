@@ -1,7 +1,7 @@
 /**
  * @ymstar/brand — 「阿呆不废话」跨项目设计令牌
  *
- * 零运行时依赖、框架无关：供 ymstar-remotion、ymstar-knowledge（Next.js）、个人网站（Astro）统一复用。
+ * 零运行时依赖、框架无关：供 Remotion 视频工程、Next.js 知识站与 Astro 个人站统一复用。
  *
  * 双 IP 协同体系（主辅组合，共同使用）：
  * - 主 IP · 3D 阿呆（`adai`）：负责视频封面、固定片尾、左下角主讲圆标（AdaiHostBadge）、品牌主视觉与主头像
@@ -81,7 +81,7 @@ export declare const BRAND_COLORS: {
         readonly midAmber: "#B4690E";
     };
 };
-/** 扁平色板（与 ymstar-remotion 的 ADAI_TOKENS.color 键名 1:1 对齐） */
+/** 扁平色板（与 Remotion 视频工程的 ADAI_TOKENS.color 键名 1:1 对齐） */
 export declare const BRAND_COLOR_PALETTE: {
     readonly canvasLight: "#F5F7F4";
     readonly canvasMineral: "#F5F7F4";
@@ -333,7 +333,7 @@ export interface FaceCropBox {
     /** 正方形裁切边长（像素） */
     readonly size: number;
 }
-/** 3D 阿呆 10 套 Pose 实测头部裁切坐标（核自 ymstar-remotion HostBadge.tsx） */
+/** 3D 阿呆 10 套 Pose 实测头部裁切坐标（用于 AdaiHostBadge 圆形主讲标） */
 export declare const ADAI_FACE_CROP: Record<AdaiPose, FaceCropBox>;
 /** 主讲圆标裁切配置（仅主 IP 3D 阿呆配置主讲圆标；呆毛蛋不设主讲圆标） */
 export declare const HOST_BADGE_FACE_CROP: {

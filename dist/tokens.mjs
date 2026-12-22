@@ -1,7 +1,7 @@
 /**
  * @ymstar/brand — 「阿呆不废话」跨项目设计令牌
  *
- * 零运行时依赖、框架无关：供 ymstar-remotion、ymstar-knowledge（Next.js）、个人网站（Astro）统一复用。
+ * 零运行时依赖、框架无关：供 Remotion 视频工程、Next.js 知识站与 Astro 个人站统一复用。
  *
  * 双 IP 协同体系（主辅组合，共同使用）：
  * - 主 IP · 3D 阿呆（`adai`）：负责视频封面、固定片尾、左下角主讲圆标（AdaiHostBadge）、品牌主视觉与主头像
@@ -101,7 +101,7 @@ export const BRAND_COLORS = {
         midAmber: "#B4690E",
     },
 };
-/** 扁平色板（与 ymstar-remotion 的 ADAI_TOKENS.color 键名 1:1 对齐） */
+/** 扁平色板（与 Remotion 视频工程的 ADAI_TOKENS.color 键名 1:1 对齐） */
 export const BRAND_COLOR_PALETTE = {
     canvasLight: BRAND_COLORS.light.canvas,
     canvasMineral: BRAND_COLORS.light.canvasMineral,
@@ -492,7 +492,7 @@ export const shouldFlipDaimaoeggStagePose = (pose) => DAIMAOEGG_POSE_META[pose].
 // ============================================================================
 /** 圆形主讲头像的头部裁切坐标系基准高度（3D 阿呆全身 Pose 统一高 1080px） */
 export const FACE_CROP_SOURCE_HEIGHT = 1080;
-/** 3D 阿呆 10 套 Pose 实测头部裁切坐标（核自 ymstar-remotion HostBadge.tsx） */
+/** 3D 阿呆 10 套 Pose 实测头部裁切坐标（用于 AdaiHostBadge 圆形主讲标） */
 export const ADAI_FACE_CROP = {
     "thumbs-up": { cx: 202, top: 43, size: 235 },
     thinking: { cx: 175, top: 42, size: 235 },

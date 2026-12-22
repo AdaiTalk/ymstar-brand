@@ -134,7 +134,7 @@ export interface ResolveBrandAssetOptions {
   /**
    * 目录映射模式：
    * - `"canonical"`（默认）：保持 `@ymstar/brand` 标准 `assets/` 结构（匹配 `--preset all|web|adai|daimaoegg`）
-   * - `"remotion"`：映射为 `ymstar-remotion` 兼容的 `public/brand/` 结构（匹配 `--preset remotion`）
+   * - `"remotion"`：映射为 Remotion 视频工程兼容的 `public/brand/` 结构（匹配 `--preset remotion`）
    */
   readonly layout?: BrandAssetLayout;
 }
