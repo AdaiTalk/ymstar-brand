@@ -184,9 +184,27 @@ export const BRAND_MOTION = {
         base: 320,
         settle: 520,
         impact: 480,
-        camera: 600,
+        camera: 850,
+        cinematic: 1300,
+        exit: 360,
+    },
+    /** 视频与跨端动效唯一时长档位真源（秒） */
+    tempoSec: {
+        snappy: 0.32,
+        standard: 0.52,
+        camera: 0.85,
+        cinematic: 1.3,
+        exit: 0.36,
+    },
+    /** 回弹与曲线约束参数（超调严格 ≤ 8%） */
+    curves: {
+        backOutDefault: 1.3,
+        backOutNumber: 1.25,
+        backOutMascot: 1.2,
+        backOutMax: 1.5,
     },
     staggerSec: 0.06,
+    staggerCharSec: 0.04,
 };
 export const BRAND_STAGE = {
     landscape: {

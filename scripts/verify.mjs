@@ -124,6 +124,14 @@ function main() {
       const r = brand.createBrandResolver({ basePath: "/brand", format: "webp" });
       assert.equal(r.webIcon("og-brand-card"), "/brand/web/icons/og-brand-card.png");
       assert.equal(r.adaiAvatar("mint", { format: "png" }), "/brand/mascots/adai/adai-3d-avatar-mint.png");
+      assert.equal(brand.BRAND_MOTION.durationMs.camera, 850);
+      assert.equal(brand.BRAND_MOTION.durationMs.cinematic, 1300);
+      assert.equal(brand.BRAND_MOTION.durationMs.exit, 360);
+      assert.equal(brand.BRAND_MOTION.tempoSec.camera, 0.85);
+      assert.equal(brand.BRAND_MOTION.tempoSec.cinematic, 1.3);
+      assert.equal(brand.BRAND_MOTION.curves.backOutDefault, 1.3);
+      assert.equal(brand.BRAND_MOTION.curves.backOutMax, 1.5);
+      assert.equal(brand.BRAND_MOTION.staggerCharSec, 0.04);
     `;
     runCmd(process.execPath, ["--input-type=module", "-e", script]);
   });
@@ -162,6 +170,9 @@ function main() {
       "--brand-accent: #2BB5A4",
       "--brand-text-display:",
       "--brand-ease-primary: cubic-bezier(0.16, 1, 0.3, 1)",
+      "--brand-duration-camera: 850ms",
+      "--brand-duration-cinematic: 1300ms",
+      "--brand-duration-exit: 360ms",
     ]) {
       assert.ok(css.includes(token), `Missing token in dist/tokens.css: ${token}`);
     }

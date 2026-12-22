@@ -368,6 +368,8 @@ ${scaleLines}
   --brand-duration-settle: ${motion.durationMs.settle}ms;
   --brand-duration-impact: ${motion.durationMs.impact}ms;
   --brand-duration-camera: ${motion.durationMs.camera}ms;
+  --brand-duration-cinematic: ${motion.durationMs.cinematic}ms;
+  --brand-duration-exit: ${motion.durationMs.exit}ms;
 }
 
 [data-brand-theme="dark"] {

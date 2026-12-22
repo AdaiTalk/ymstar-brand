@@ -94,7 +94,9 @@
   --brand-duration-base: 320ms;
   --brand-duration-settle: 520ms;
   --brand-duration-impact: 480ms;
-  --brand-duration-camera: 600ms;
+  --brand-duration-camera: 850ms;
+  --brand-duration-cinematic: 1300ms;
+  --brand-duration-exit: 360ms;
 }
 
 [data-brand-theme="dark"] {

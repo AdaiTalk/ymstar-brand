@@ -224,9 +224,27 @@ export declare const BRAND_MOTION: {
         readonly base: 320;
         readonly settle: 520;
         readonly impact: 480;
-        readonly camera: 600;
+        readonly camera: 850;
+        readonly cinematic: 1300;
+        readonly exit: 360;
+    };
+    /** 视频与跨端动效唯一时长档位真源（秒） */
+    readonly tempoSec: {
+        readonly snappy: 0.32;
+        readonly standard: 0.52;
+        readonly camera: 0.85;
+        readonly cinematic: 1.3;
+        readonly exit: 0.36;
+    };
+    /** 回弹与曲线约束参数（超调严格 ≤ 8%） */
+    readonly curves: {
+        readonly backOutDefault: 1.3;
+        readonly backOutNumber: 1.25;
+        readonly backOutMascot: 1.2;
+        readonly backOutMax: 1.5;
     };
     readonly staggerSec: 0.06;
+    readonly staggerCharSec: 0.04;
 };
 export declare const BRAND_STAGE: {
     readonly landscape: {
@@ -530,9 +548,27 @@ export declare const BRAND_TOKENS: {
             readonly base: 320;
             readonly settle: 520;
             readonly impact: 480;
-            readonly camera: 600;
+            readonly camera: 850;
+            readonly cinematic: 1300;
+            readonly exit: 360;
+        };
+        /** 视频与跨端动效唯一时长档位真源（秒） */
+        readonly tempoSec: {
+            readonly snappy: 0.32;
+            readonly standard: 0.52;
+            readonly camera: 0.85;
+            readonly cinematic: 1.3;
+            readonly exit: 0.36;
+        };
+        /** 回弹与曲线约束参数（超调严格 ≤ 8%） */
+        readonly curves: {
+            readonly backOutDefault: 1.3;
+            readonly backOutNumber: 1.25;
+            readonly backOutMascot: 1.2;
+            readonly backOutMax: 1.5;
         };
         readonly staggerSec: 0.06;
+        readonly staggerCharSec: 0.04;
     };
     readonly stage: {
         readonly landscape: {
