@@ -55,7 +55,7 @@
 ### 第 1 步：拉取样板并初始化为你的仓库
 
 ```bash
-git clone --depth 1 https://github.com/AdaiTalk/ymstar-brand.git my-brand
+git clone --depth 1 https://github.com/AdaiTalk/adai-brand.git my-brand
 cd my-brand
 rm -rf .git && git init
 pnpm install   # 或 npm install
@@ -70,7 +70,7 @@ pnpm install   # 或 npm install
 | `package.json` | 改包名（如 `@yourname/brand`）、CLI 名（如 `my-brand-sync`）、作者与你的仓库地址 | 下游安装名与同步命令同步切换 |
 | `src/tokens.ts` | 改品牌名、口号、域名、浅/深双轨色板、字体栈、动效档位及角色 Pose 元数据 | 自动驱动 `dist/tokens.css` 与所有 JS/TS 导出 |
 | `assets/wordmarks/` 与 `assets/mascots/` | 删除范例原图，放入你自己的字标、主头像与角色原图（透明底 PNG 最佳） | 作为全部 WebP 与站点图标的唯一原图真源 |
-| `src/assets.ts` 与 `bin/ymstar-brand-sync.mjs` | 按你的新文件名更新强类型路径注册表、同步 Preset 与目录映射规则 | 保证强类型路径提示与 CLI 同步零断链 |
+| `src/assets.ts` 与 `bin/adai-brand-sync.mjs` | 按你的新文件名更新强类型路径注册表、同步 Preset 与目录映射规则 | 保证强类型路径提示与 CLI 同步零断链 |
 | `scripts/build-web-assets.py` | 替换 Favicon 源图路径与 `1200×630` OG 分享卡上的标题、副标与域名 | 每次换图后确定性重建整套图标与分享卡 |
 | `preview/index.html` | 更新离线品牌手册中的色卡清单与展示分组（同步删除范例图片，并更新 `ASSETS_LICENSE.md`） | 双击即可离线预览你自己的品牌手册 |
 

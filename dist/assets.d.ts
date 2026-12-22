@@ -1,6 +1,6 @@
 import type { AdaiPose, DaimaoeggPose } from "./tokens.js";
 /**
- * @ymstar/brand — 强类型品牌资产路径注册表与跨端解析器
+ * @adai/brand — 强类型品牌资产路径注册表与跨端解析器
  *
  * 所有规范路径均相对于仓库 `assets/` 目录：
  * - `wordmarks/...`（公共干笔刷字标）
@@ -129,7 +129,7 @@ export interface ResolveBrandAssetOptions {
     readonly format?: BrandAssetFormat;
     /**
      * 目录映射模式：
-     * - `"canonical"`（默认）：保持 `@ymstar/brand` 标准 `assets/` 结构（匹配 `--preset all|web|adai|daimaoegg`）
+     * - `"canonical"`（默认）：保持 `@adai/brand` 标准 `assets/` 结构（匹配 `--preset all|web|adai|daimaoegg`）
      * - `"remotion"`：映射为 Remotion 视频工程兼容的 `public/brand/` 结构（匹配 `--preset remotion`）
      */
     readonly layout?: BrandAssetLayout;

@@ -30,4 +30,4 @@ Without explicit prior written permission from **AdaiTalk (阿呆不废话)**, y
 
 ## Contact
 
-For licensing inquiries or written permission, please open an issue in [`AdaiTalk/ymstar-brand`](https://github.com/AdaiTalk/ymstar-brand/issues) or reach out via [ymstar.cn](https://ymstar.cn).
+For licensing inquiries or written permission, please open an issue in [`AdaiTalk/adai-brand`](https://github.com/AdaiTalk/adai-brand/issues) or reach out via [ymstar.cn](https://ymstar.cn).

@@ -1,15 +1,15 @@
 {
-  "name": "@ymstar/brand",
-  "version": "1.1.0",
+  "name": "@adai/brand",
+  "version": "1.2.0",
   "description": "阿呆不废话（主 IP 3D 阿呆 + 搭档 IP 呆毛蛋）跨项目品牌资产与设计令牌包",
   "author": "AdaiTalk (阿呆不废话)",
-  "homepage": "https://github.com/AdaiTalk/ymstar-brand#readme",
+  "homepage": "https://github.com/AdaiTalk/adai-brand#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AdaiTalk/ymstar-brand.git"
+    "url": "git+https://github.com/AdaiTalk/adai-brand.git"
   },
   "bugs": {
-    "url": "https://github.com/AdaiTalk/ymstar-brand/issues"
+    "url": "https://github.com/AdaiTalk/adai-brand/issues"
   },
   "keywords": [
     "design-tokens",
@@ -38,7 +38,7 @@
     "./assets/*": "./assets/*"
   },
   "bin": {
-    "ymstar-brand-sync": "./bin/ymstar-brand-sync.mjs"
+    "adai-brand-sync": "./bin/adai-brand-sync.mjs"
   },
   "files": [
     "assets",

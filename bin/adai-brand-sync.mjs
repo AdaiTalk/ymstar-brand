@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * ymstar-brand-sync — 零依赖品牌资产同步 CLI
+ * adai-brand-sync — 零依赖品牌资产同步 CLI
  *
  * 用法：
- *   ymstar-brand-sync --out <dir> [--preset all|remotion|web|adai|daimaoegg]
+ *   adai-brand-sync --out <dir> [--preset all|remotion|web|adai|daimaoegg]
  *                     [--format png|webp|both] [--clean] [--dry-run]
  */
 
@@ -31,10 +31,10 @@ const DEFAULT_FORMAT_BY_PRESET = {
 };
 
 const HELP_TEXT = `
-@ymstar/brand v${PKG_JSON.version} — ymstar-brand-sync
+@adai/brand v${PKG_JSON.version} — adai-brand-sync
 
 用法:
-  ymstar-brand-sync --out <dir> [options]
+  adai-brand-sync --out <dir> [options]
 
 选项:
   --out <dir>          目标输出目录（必填）
@@ -54,13 +54,13 @@ const HELP_TEXT = `
 
 示例:
   # Remotion 视频工程（直接兼容既有 public/brand/ 路径）
-  npx ymstar-brand-sync --preset remotion --out public/brand
+  npx adai-brand-sync --preset remotion --out public/brand
 
   # Next.js 知识站 / Astro 个人站（仅同步轻量 WebP + icons + 字标 + 头像）
-  npx ymstar-brand-sync --preset web --out public/brand
+  npx adai-brand-sync --preset web --out public/brand
 
   # 仅同步主 IP 3D 阿呆全套
-  npx ymstar-brand-sync --preset adai --out ./adai-assets
+  npx adai-brand-sync --preset adai --out ./adai-assets
 `.trim();
 
 function parseArgs(argv) {
@@ -273,8 +273,8 @@ function main() {
   try {
     opts = parseArgs(process.argv.slice(2));
   } catch (err) {
-    console.error(`[ymstar-brand-sync] ${err.message}`);
-    console.error("运行 `ymstar-brand-sync --help` 查看用法。");
+    console.error(`[adai-brand-sync] ${err.message}`);
+    console.error("运行 `adai-brand-sync --help` 查看用法。");
     process.exit(1);
   }
 
@@ -287,8 +287,8 @@ function main() {
     return;
   }
   if (!opts.out) {
-    console.error("[ymstar-brand-sync] 缺少必填参数 --out <dir>");
-    console.error("运行 `ymstar-brand-sync --help` 查看用法。");
+    console.error("[adai-brand-sync] 缺少必填参数 --out <dir>");
+    console.error("运行 `adai-brand-sync --help` 查看用法。");
     process.exit(1);
   }
 
@@ -330,12 +330,12 @@ function main() {
 
   const modeTag = opts.dryRun ? "DRY-RUN" : "SYNCED";
   console.log(
-    `[ymstar-brand-sync] ${modeTag} | preset=${opts.preset} format=${opts.format} ` +
+    `[adai-brand-sync] ${modeTag} | preset=${opts.preset} format=${opts.format} ` +
       `| ${plan.length} files (${formatBytes(totalBytes)}) -> ${outDir}`,
   );
   if (opts.clean) {
     console.log(
-      `[ymstar-brand-sync] ${opts.dryRun ? "Would clean" : "Cleaned"} target directory before sync.`,
+      `[adai-brand-sync] ${opts.dryRun ? "Would clean" : "Cleaned"} target directory before sync.`,
     );
   }
   if (opts.dryRun) {

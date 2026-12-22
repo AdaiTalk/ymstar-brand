@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200" height="404" viewBox="0 0 1200 404"
      role="img" aria-labelledby="flow-title flow-desc">
-  <title id="flow-title">3 步将 ymstar-brand 改造成你的多端个人品牌套件</title>
+  <title id="flow-title">3 步将 adai-brand 改造成你的多端个人品牌套件</title>
   <desc id="flow-desc">展示定制改造流程：第一步替换 src/tokens.ts 品牌配色与 assets/ 原图；第二步运行自动构建生成双格式包、tokens.css、WebP 镜像、站点图标与预览页；第三步推到你自己的仓库并用 CLI 同步到视频、网站与博客，底部附浅色与深色双轨色板范例。</desc>
 
   <defs>

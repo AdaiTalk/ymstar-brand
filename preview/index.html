@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@ymstar/brand · 阿呆不废话 双 IP 品牌资产与设计令牌中枢</title>
+  <title>@adai/brand · 阿呆不废话 双 IP 品牌资产与设计令牌中枢</title>
   <link rel="icon" href="../assets/web/icons/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/web/icons/favicon-32x32.png" />
   <link rel="apple-touch-icon" href="../assets/web/icons/apple-touch-icon.png" />
@@ -718,7 +718,7 @@
     <div class="topbar-inner">
       <a class="brand-lockup" href="#">
         <img id="header-wordmark" src="../assets/wordmarks/adai-corner-light.png" alt="阿呆不废话" />
-        <span class="pkg-pill" id="pkg-version-pill">@ymstar/brand v1.1.0</span>
+        <span class="pkg-pill" id="pkg-version-pill">@adai/brand v1.2.0</span>
       </a>
       <nav class="nav-links">
         <a href="#colors">色板</a>
@@ -1030,7 +1030,7 @@
     </section>
 
     <footer>
-      <div><strong>@ymstar/brand</strong> · 阿呆不废话（主 IP 3D 阿呆 × 搭档 IP 呆毛蛋）</div>
+      <div><strong>@adai/brand</strong> · 阿呆不废话（主 IP 3D 阿呆 × 搭档 IP 呆毛蛋）</div>
       <div>零框架依赖 · 本地离线可直开 · Blender 3D 源工程仅本机保存不入库</div>
     </footer>
   </main>
@@ -1185,7 +1185,7 @@
     ];
 
     async function loadManifest() {
-      if (window.__YMSTAR_BRAND_MANIFEST__) return window.__YMSTAR_BRAND_MANIFEST__;
+      if (window.__ADAI_BRAND_MANIFEST__) return window.__ADAI_BRAND_MANIFEST__;
       try {
         const res = await fetch("../dist/manifest.json");
         if (res.ok) return await res.json();
@@ -1206,7 +1206,7 @@
       const sum = manifest.summary || {};
       const verEl = document.getElementById("pkg-version-pill");
       if (verEl && manifest.version) {
-        verEl.textContent = `${manifest.package || "@ymstar/brand"} v${manifest.version}`;
+        verEl.textContent = `${manifest.package || "@adai/brand"} v${manifest.version}`;
       }
 
       document.getElementById("hero-stats").innerHTML = `

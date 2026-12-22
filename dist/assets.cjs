@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createBrandResolver = exports.resolveWebIcon = exports.resolveDaimaoeggDesignSheet = exports.resolveDaimaoeggStudioFront = exports.resolveDaimaoeggAvatar = exports.resolveDaimaoeggPose = exports.resolveDaimaoeggView = exports.resolveAdaiAvatar = exports.resolveAdaiPose = exports.resolveAdaiView = exports.resolveWordmark = exports.resolveBrandAsset = exports.toWebpRelativePath = exports.toRemotionRelativePath = exports.BRAND_ASSET_PATHS = void 0;
 /**
- * @ymstar/brand — 强类型品牌资产路径注册表与跨端解析器
+ * @adai/brand — 强类型品牌资产路径注册表与跨端解析器
  *
  * 所有规范路径均相对于仓库 `assets/` 目录：
  * - `wordmarks/...`（公共干笔刷字标）

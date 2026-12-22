@@ -1,6 +1,6 @@
 "use strict";
 /**
- * @ymstar/brand — 「阿呆不废话」跨项目设计令牌
+ * @adai/brand — 「阿呆不废话」跨项目设计令牌
  *
  * 零运行时依赖、框架无关：供 Remotion 视频工程、Next.js 知识站与 Astro 个人站统一复用。
  *

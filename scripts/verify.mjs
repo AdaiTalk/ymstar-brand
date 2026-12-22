@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Full verification suite for @ymstar/brand:
+ * Full verification suite for @adai/brand:
  * 1. Zero runtime dependencies & package exports check
  * 2. TypeScript typecheck (`tsc --noEmit`)
  * 3. ESM + CJS dual-format smoke tests (Dual-IP roles, split pose meta, Adai-only host badge crop)
  * 4. dist/tokens.css verification
  * 5. dist/manifest.json 100% coverage + zero orphans + Python PIL.Image.verify() on every image
- * 6. ymstar-brand-sync CLI real runs (--preset all|remotion|web|adai|daimaoegg, --dry-run, --clean) + temp cleanup
+ * 6. adai-brand-sync CLI real runs (--preset all|remotion|web|adai|daimaoegg, --dry-run, --clean) + temp cleanup
  */
 
 import assert from "node:assert/strict";
@@ -20,7 +20,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const ASSETS_DIR = path.join(ROOT, "assets");
 const DIST_DIR = path.join(ROOT, "dist");
-const CLI_BIN = path.join(ROOT, "bin", "ymstar-brand-sync.mjs");
+const CLI_BIN = path.join(ROOT, "bin", "adai-brand-sync.mjs");
 
 function step(name, fn) {
   process.stdout.write(`• ${name} ... `);
@@ -62,13 +62,13 @@ function main() {
   // 1. Package metadata & zero runtime dependencies
   step("package.json zero-runtime-deps & exports", () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
-    assert.equal(pkg.name, "@ymstar/brand");
+    assert.equal(pkg.name, "@adai/brand");
     assert.deepEqual(pkg.dependencies, {});
     assert.ok(pkg.exports["."]);
     assert.equal(pkg.exports["./tokens.css"], "./dist/tokens.css");
     assert.equal(pkg.exports["./manifest.json"], "./dist/manifest.json");
     assert.equal(pkg.exports["./assets/*"], "./assets/*");
-    assert.equal(pkg.bin["ymstar-brand-sync"], "./bin/ymstar-brand-sync.mjs");
+    assert.equal(pkg.bin["adai-brand-sync"], "./bin/adai-brand-sync.mjs");
   });
 
   // 2. TypeScript check
@@ -256,9 +256,9 @@ print(f"PIL verified {len(manifest['assets'])} images")
     execFileSync("python3", ["-c", pyCode, ROOT], { encoding: "utf8" });
   });
 
-  // 7. ymstar-brand-sync CLI tests on temp dirs + cleanup
-  step("ymstar-brand-sync CLI (--preset all|remotion|web|adai|daimaoegg, --dry-run, --clean)", () => {
-    const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "ymstar-brand-verify-"));
+  // 7. adai-brand-sync CLI tests on temp dirs + cleanup
+  step("adai-brand-sync CLI (--preset all|remotion|web|adai|daimaoegg, --dry-run, --clean)", () => {
+    const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "adai-brand-verify-"));
     try {
       // dry-run should NOT create directory
       const dryOut = path.join(tmpBase, "dry-run-dir");
